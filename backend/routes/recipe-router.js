@@ -3,7 +3,6 @@ const router = express.Router()
 const Recipe = require("../models/Recipe");
 const Counter = require("../models/Counter")
 const validateRecipe = require("../middleware/recipe_middleware")
-const marked = require('marked')
 
 //Gemini Configurations
 const { GoogleGenAI } = require("@google/genai")
@@ -182,7 +181,7 @@ router.delete("/delete/:recipeId", async (req,res)=>{
     }
 })
 
-router.post("/new", validateRecipe, async(req,res)=>{
+router.post("/new", isChef, validateRecipe, async(req,res)=>{
     const { 
         title, 
         mealType, 
@@ -227,9 +226,9 @@ router.post("/new", validateRecipe, async(req,res)=>{
         //add New Recipe
         const newRecipe = new Recipe({
             recipeId: newRecipeId,
-            userId: req.session.user.userId,
+            userId: req.app.get("userCredentials").userId,
             title: title,
-            chef: req.session.user.fullname,
+            chef: req.app.get("userCredentials").fullname,
             ingredients: final_ingredients,
             instructions: arr_instructions,
             mealType: mealType,

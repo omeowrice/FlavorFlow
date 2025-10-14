@@ -1,0 +1,123 @@
+
+    <div class="container-fluid">
+        <h1 class="pt-5 text-center fw-bolder fs-1">Add New Recipe</h1>
+        <h4 class="p-2 text-center fw-light fs-5">Add in your favourite recipe details here!</h4><br>
+        <div class="addition-container">
+                         @if (errorMessage !== ""){
+                            <div class="row rounded my-2 p-3 bg-danger bg-opacity-25 text-danger " style="white-space: pre-line;">
+                                <div class="col-md-12">
+                                    {{errorMessage}}
+                                </div>
+                            </div>
+                         }
+                        
+                <h3 class="py-2">🔹Recipe Details</h3>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label for="title" class="form-label my-2">Recipe Title
+                            <span class="text-danger">*</span>                            
+                        </label>
+                        <input type="text" name="title" class="form-control g-3"
+                           [(ngModel)]="editing.title" required>
+                    </div>
+                </div>
+                <br>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="mealType" class="form-label my-2">Meal Type
+                            <span class="text-danger">*</span>
+                        </label>
+                        <select name="mealType" class="form-select" [(ngModel)] = "editing.mealType" required>
+                            <option [value]="" disabled>Select...</option>
+                            <option [value]="mealType" *ngFor = "let mealType of mealTypeOptions">{{mealType}}</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="cuisineType" class="form-label my-2">Cuisine Type
+                            <span class="text-danger">*</span>
+                        </label>  
+                        <select name="cuisineType" class="form-select w-30" [(ngModel)]="editing.cuisineType" required>
+                            <option [value]="" disabled>Select...</option>
+                            <option [value]="cuisineType" *ngFor = "let cuisineType of cuisineTypeOptions">{{cuisineType}}</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row my-3">
+                    <div class="col-md-4">
+                        <label for="prepTime" class="form-label my-2">Prep Time (minutes)
+                            <span class="text-danger">*</span>
+                        </label>
+                        <input type="number" name="prepTime" class="form-control" placeholder="30"
+                           [(ngModel)] = "editing.prepTime" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="difficulty" class="form-label my-2">Difficulty Level
+                            <span class="text-danger">*</span>
+                        </label>
+                        <select name="difficulty" class="form-select" [(ngModel)]="editing.difficulty"required>
+                            <option [value]="" disabled>Select...</option>
+                            <option [value] = "difficulty" *ngFor = "let difficulty of difficultyOptions" >{{difficulty}}</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="servings" class="form-label my-2" >Servings
+                            <span class="text-danger">*</span>
+                        </label>
+                        <input type="number" name="servings" class="form-control" placeholder="2"
+                            [(ngModel)]="editing.servings"  required>
+                    </div>
+                </div>
+                <br>
+                
+                <h3 class="mt-2 mb-4">🔹Ingredients <span class="text-danger">*</span></h3>
+
+                <div class="row mb-2">
+                    <div class="col-md-2"><strong>Quantity</strong></div>
+                    <div class="col-md-3"><strong>Unit</strong></div>
+                    <div class="col-md-5"><strong>Ingredient Name</strong>(Singular Form)</div>
+                    <div class="col-md-2"><strong>Action</strong></div>
+                </div>
+                <div class="row mb-2" *ngFor="let ingredient of ingredients; let i = index">
+                    <div class="col-md-2">
+                        <input type="number" name="quantity[]" class="form-control" placeholder="2"
+                                step="0.01" min="0" [(ngModel)]="ingredient.quantity" required>
+                    </div>
+                    <div class="col-md-3">
+                        <select name="unit[]" class="form-select" [(ngModel)]="ingredient.unit" required>
+                            <option [value]="unit" *ngFor = "let unit of unitOptions">{{unit}}</option>
+                        </select>
+                    </div>
+                    <div class="col-md-5">
+                        <input type="text" name="ingredientName[]" class="form-control" placeholder="flour"
+                          [(ngModel)]="ingredient.ingredientName"  required>
+                    </div>
+                    <div class="col-md-1">
+                        <button type="button" class="btn btn-danger btn-sm remove-ingredient" (click)="removeIngredientRow(i)" [disabled]="disableRemoveIngredient">Remove</button>
+                    </div>
+                </div>
+
+                
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <button type="button" id="add-ingredient" class="btn btn-success btn-sm" (click)="newIngredientRow()">
+                            + Add Another Ingredient
+                        </button>
+                    </div>
+                </div>
+
+                <br><br>
+
+                <h3 class="my-4">🔹Instructions <span class="text-danger">*</span></h3>
+                <p style="font-size: 12px; color: grey;">Every step should be separated by new lines</p>
+                <textarea name="instructions" rows="5" cols="4" class="form-control" [(ngModel)]="editing.instructions" required ></textarea>
+
+                <div id="btns container" class="align-items-end text-end p-3">
+                    <a routerLink="/recipes-34898212"><button class="btn btn-secondary" type="button">Back</button></a>
+                    <button type="submit" class="btn-primary btn" (click)="updateRecipe()">Save</button>
+                </div>
+        </div>
+    </div>
+
+           

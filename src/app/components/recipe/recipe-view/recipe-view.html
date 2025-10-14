@@ -1,0 +1,141 @@
+
+    <div class="container-fluid">
+        <div class="row">
+            <a routerLink="/recipes-34898212"><button type="button" class="btn btn-primary">Back</button></a>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-md-12">
+                <h1 class="text-center">{{recipeToView.title}}</h1>
+                <p class="text-center">By {{ recipeToView.chef}}</p>
+            </div>  
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="small-container p-5">
+                <div class="row">
+                    <div class="col-md-12">
+                        <h3>Recipe Information</h3>
+                    </div>
+                </div>
+                <div class="row">    
+                    <div class="col-md-6">
+                        <strong>Recipe ID</strong> : {{ recipeToView.recipeId}}<br>
+                        <strong>Meal Type</strong> : {{ recipeToView.mealType}}<br>
+                        <strong>Cuisine Type</strong> : {{ recipeToView.cuisineType}}<br>
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Prep Time (Minutes)</strong> : {{ recipeToView.prepTime}}<br>
+                        <strong>Difficulty</strong> : {{ recipeToView.difficulty}}<br>
+                        <strong>Servings </strong> : 
+                        @if( new_serving()){
+                            {{ new_serving()}}
+                        } @else {
+                            {{recipeToView.servings}}
+                        }
+                    </div>
+                </div>
+                <br>
+                <div class="row justify-content-center align-items-center bg-success rounded-4">
+                    <div class="col-md-7">
+                        <div class="row">
+                            <div class="col-md-12 justify-content-center align-items-center text-center text-white p-3">
+                                <h3>Scale Recipe</h3>
+                                Adjust the serving size to fit your needs
+                            </div>
+                        </div>
+                        <div class="row justify-content-center align-items-center p-3 g-2">
+                            <div class="col-md-12 justify-content-center align-items-center text-center">
+                                <label for="new_serving" class="form-label text-white">New Serving: </label>
+                                <input type="number" name="new_serving" id="" step="1" min="1" [ngModel]="new_serving()" (ngModelChange)="onServingChange($event)" class="form-control">
+                            </div>
+                            
+                            <div class="col-md-12 align-items-center justify-content-center text-center">
+                                <button type="button" class="btn btn-light" (click)="resetScaling()">Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h3 class="text-primary py-4 fw-bolder">Ingredients</h3>
+                        <ul>
+                            @if (new_ingredients().length !== 0){
+                                @for(ing of new_ingredients(); track $index){
+                                    <li>{{ing}}</li>
+                                }
+                            }@else {
+                                @for(ing of recipeToView.ingredients; track $index){
+                                    <li>{{ing}}</li>
+                                }
+                            }
+        
+                        </ul>
+                    </div>
+              
+                    <div class="col-md-6">
+                        <h3 class="text-primary py-4 fw-bolder">Instructions</h3>
+                        <ol>
+                            @for( inst of recipeToView.instructions; track $index){
+                                <li>{{inst}}</li>
+                            }
+                        </ol>
+                            
+                    </div>
+                </div>
+                <div class="container my-5">
+                <section class="feature-card p-4 my-4 text-center bg-light shadow rounded-4">
+                    <h3 class="fw-bold text-info mb-3">Nutritional Analysis Tracking</h3>
+
+                    <div class="my-3">
+                    @if (isLoading) {
+                        <div class="spinner-wrapper">
+                        <div class="loader"></div>
+                        <p class="text-secondary mt-2">Loading...</p>
+                        </div>
+                    } @else {
+                        <div class = " rounded small p-3 text-start">
+                            <span [innerHtml] = "nutritionalInfo"></span>
+                        </div>
+                    }
+                    </div>
+                </section>
+
+                <section class="feature-card p-4 my-4 text-center bg-light shadow rounded-4">
+                    <h3 class="fw-bold text-info mb-3">Translation</h3>
+                    <p class="text-secondary">
+                    Translate your recipes instantly into multiple languages.
+                    </p>
+                    <select name="languages" id="" class="form-select" [(ngModel)]="language"> 
+                        <option value="" selected disabled>Select Language</option>
+                        <option value="fr">French</option>
+                        <option value="ko">Korean</option>
+                        <option value="zh-CN">Chinese (Simplified)</option>
+                    </select>
+                    <button class="btn btn-outline-info btn-sm mt-2" (click)="translate()">Translate</button>
+                    <div class="my-3">
+                    @if (translationLoading) {
+                        <div class="spinner-wrapper">
+                        <div class="loader"></div>
+                        <p class="text-secondary mt-2">Loading...</p>
+                        </div>
+                    } @else {
+                        <div class = " rounded p-3 text-start">
+                            <pre><p class="white-space:pre-wrap">{{translated}}</p></pre>
+                        </div>
+                    }
+                    </div>
+                </section>
+
+                <section class="feature-card p-4 my-4 text-center bg-light shadow rounded-4">
+                    <h3 class="fw-bold text-info mb-3">Text to Speech</h3>
+                    <p class="text-secondary">
+                    Let your device read recipes aloud while you cook.
+                    </p>
+                    <button class="btn btn-outline-info btn-sm mt-2" (click)="textToSpeech()" [disabled]="audioPlaying">{{audioButtonText}}</button>
+                </section>
+                </div>
+            </div> 
+        </div>
+    </div>
+    

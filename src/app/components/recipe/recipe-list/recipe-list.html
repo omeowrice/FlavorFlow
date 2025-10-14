@@ -1,0 +1,200 @@
+
+
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-md-12">
+                <h1 class="text-center">All Recipes</h1>
+                <p class="text-center">Manage your culinary collection.</p>
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col-md-12">
+                <a routerLink="/recipes/new-34898212"><button class="btn-primary btn">Add Recipe</button></a>
+            </div>
+        </div>
+        <br>
+    
+
+        <div class="row">
+            <div class="col-md-12 align-items-center justify-content-center">
+                <div class="css-main-container">
+                    <div class="row p-3">
+                        <div class="col-md-12">
+                            <input type="text" name="search" 
+                                placeholder="🔎Search by Recipe Title, Chef, Ingredients, Cuisine Type..."
+                                class="form-control g-3 border-primary"
+                                [(ngModel)] = "filters.search">
+                        </div>
+                        
+                    </div>
+                    <div class="row px-3 py-2">
+                        <div class="col-md-12">
+                            <h4><i class="fa-solid fa-filter"></i> Filters</h4>
+                        </div>
+                    </div>
+                    <div class="row px-3 py-2">
+                        <div class="col-md-2">
+                            <label for="min_prepTime">Minimum Prep Time</label>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="max_prepTime">Maximum Prep Time</label>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="filt_cuisineType">☰ Cuisine Type</label>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="filt_difficulty">☰ Difficulty</label>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="filt_chef">☰ Chef</label>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="sorting"><i class="fa-solid fa-arrow-down-a-z"></i> Sort By</label>
+                        </div>
+                    </div>
+                    <div class="row px-3 py-2">
+                        <div class="col-md-2">
+                            <input type="number" name="min_prepTime" id="" class="form-control bg-light" placeholder="Min. Prep Time"
+                            [(ngModel)] = "filters.min_prepTime">
+                        </div>
+                        <div class="col-md-2">
+                               <input type="number" name="max_prepTime" id="" class="form-control bg-light" placeholder="Max. Prep Time"
+                               [(ngModel)] = "filters.max_prepTime">
+                        </div>
+                        <div class="col-md-2">
+                            <select [(ngModel)]="filters.filt_cuisineType" class="form-select bg-light">
+                            <option value="" disabled selected></option>
+                            <option [value]="cuisine"*ngFor="let cuisine of cuisineOptions">{{ cuisine }}</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <select name="filt_difficulty" class="form-select bg-light" [(ngModel)]="filters.filt_difficulty">
+                                <option value='' disabled selected></option>
+                                <option [value]="difficulty" *ngFor = "let difficulty of difficultyOptions ">{{difficulty}}</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <select name="filt_chef" class="form-select bg-light" [(ngModel)] = "filters.filt_chef">
+                                <option selected value="">All</option>
+                                <option [value]="currentUser.userId" >Mine</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <select name="sorting" id="" class="form-select bg-light" [(ngModel)]="filters.sorting">
+                                <option value="" disabled >Sort By...</option>
+                                <option value="mealType" >Meal Type</option>
+                                <option value="cuisineType" >Cuisine Type</option>
+                                <option value="difficulty" >Difficulty</option>
+                                <option value="prepTime" >Prep Time</option>
+                            </select>
+                        </div>
+                        <div class="col-md-5 align-items-end justify-content-end">
+                            <button class="btn bg-primary text-white m-2" (click)="search()">Search</button>
+                            <button class="btn btn-primary m-2" (click)="clearFilter()">Clear Filter</button>
+                        </div>
+                    </div>
+                    <div class="row p-3">
+                        <div class="col-md-3">
+                           
+                        </div>
+                    </div>
+                   
+                    <div class="row pt-5">
+                        <div class="table-responsive">
+                        <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Created Date</th>
+                                <th>Recipe ID</th>
+                                <th>Recipe</th>
+                                <th>Chef ID</th>
+                                <th>Chef</th>
+                                <th>Meal Type</th>
+                                <th>Cuisine Type</th>
+                                <th>Prep Time (Mins)</th>
+                                <th>Difficulty</th>
+                                <th>Servings</th>
+                                <th>Ingredients</th>
+                                <th>Instructions</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (recipe of recipes(); track recipe.recipeId){
+                                <tr>
+                                    <td>{{recipe.createdDate | date:"mediumDate"}}</td>
+                                    <td class="text-danger font-monospace">{{recipe.recipeId}}</td>
+                                    <td class="text-emphasis fw-bold">{{recipe.title}}</td>
+                                    <td>{{recipe.userId}}</td>
+                                    <td>{{recipe.chef}}</td>
+                                    <td><span class="badge bg-info bg-opacity-25 text-info-emphasis w-100">{{recipe.mealType}}</span></td>
+                                    <td>{{recipe.cuisineType}}</td>
+                                    <td>{{recipe.prepTime}}</td>
+
+                                    @if (recipe.difficulty === "Easy"){
+                                        <td><span class="badge bg-success bg-opacity-25 text-success w-100">Easy</span></td>
+                                    } @if (recipe.difficulty === "Medium") {
+                                        <td><span class="badge bg-warning bg-opacity-25 text-warning-emphasis w-100">Medium</span></td>
+                                    } @if (recipe.difficulty === "Hard") { 
+                                        <td><span class="badge bg-danger bg-opacity-25 text-danger w-100">Hard</span></td>
+                                    } 
+
+                                    <td>{{recipe.servings}}</td>
+                                    <td>
+                                        <ul>
+                                            @for (ing of recipe.ingredients; track $index) { 
+                                                <li>
+                                                    {{ing}}
+                                                </li>
+                                            }
+                                            
+                                        </ul>
+                                    </td>
+                                    <td>
+                                        <ul>
+                                            @for ( inst of recipe.instructions; track $index){
+                                                <li>
+                                                   {{inst}}
+                                                </li>
+                                            }
+                                        </ul>
+                                    </td>
+
+
+                                    <td>
+                                        @if (recipe.userId === currentUser.userId) {
+                                                <button class="btn btn-sm btn-danger w-100 mb-2" (click)="openConfirmationDialog(confirmationModal, recipe.recipeId)">Delete</button>
+                                                <button class="btn btn-sm btn-warning w-100 mb-2" (click)="editRecipe(recipe.recipeId)">Edit</button>
+                                        }
+                                            <button (click)="viewRecipe(recipe.recipeId)" class="btn btn-sm bg-primary text-white w-100 mb-2">View</button>
+                                         
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                        </table>
+                        </div>
+                    </div>
+                </div> 
+
+            </div>
+        </div>
+    </div>
+
+    <ng-template #confirmationModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Confirmation</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+  </div>
+  <div class="modal-body">
+    <p>Are you sure you want to delete this recipe?</p>
+    <p><small class="text-muted">This action cannot be undone.</small></p>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-danger" (click)="modal.close('yes')">Yes, Proceed</button>
+    <button type="button" class="btn btn-secondary" (click)="modal.close('no')">Cancel</button>
+  </div>
+</ng-template>
+
