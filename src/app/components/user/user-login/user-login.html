@@ -1,0 +1,48 @@
+
+
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-md-12">
+                <h1 class="text-center">Login</h1>
+            </div>
+        </div>
+        <br>    
+        <div class="addition-container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label for="email" class="form-label my-2">Email
+                                </label>
+                                <input type="text" name="email" class="form-control g-3" [(ngModel)] = "loginUser.email" required> 
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label for="password" class="form-label my-2">Password
+                                </label>
+                                <input type="password" name="password" class="form-control g-3" [(ngModel)] = "loginUser.password" required> 
+                            </div>
+                            
+                        </div>
+                        
+                        <br>
+                    </div>
+                </div>
+                @if ( errorMessage ){
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="alert alert-danger">
+                                {{errorMessage}}
+                            </div>
+                        </div>
+                    </div>
+                }
+                <div class="row">
+                    <div class="col-md-12 align-items-center text-center p-3">
+                        <button (click)="clickLoginButton()" class="btn btn-primary w-75">Login</button>
+                    </div>
+                </div>
+
+    </div>
+
