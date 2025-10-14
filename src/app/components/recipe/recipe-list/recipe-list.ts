@@ -17,7 +17,7 @@ export class RecipeList {
     cuisineOptions:string[] = ['Italian',"Asian","Mexican","American","French","Indian","Mediterranean","Other"]
     difficultyOptions:string[] = ["Easy","Medium","Hard"]
 
-    public filters = { 
+    public filters = signal({ 
       search:'',
       min_prepTime : 0,
       max_prepTime: 0,
@@ -25,7 +25,7 @@ export class RecipeList {
       filt_difficulty : '',
       filt_chef:'',
       sorting:''
-    }
+    })
 
     private user_service = inject(UserDb)
     private recipe_service = inject(RecipeDb)
@@ -51,8 +51,12 @@ export class RecipeList {
       })
     }
 
-    search(){
-      this.recipe_service.getRecipeWithFilters(this.filters)
+    onSearchBarChange(attribute:string,value:any){
+      this.filters.set({
+        ...this.filters(),
+        [attribute]:value
+      })
+      this.recipe_service.getRecipeWithFilters(this.filters())
       .subscribe({
         next:(data:any) => {
           this.recipes.set(data)
@@ -65,7 +69,7 @@ export class RecipeList {
     }
     
     clearFilter(){  
-      this.filters = { 
+      this.filters.set({ 
       search:'',
       min_prepTime : 0,
       max_prepTime: 0,
@@ -73,7 +77,7 @@ export class RecipeList {
       filt_difficulty : '',
       filt_chef:'',
       sorting:''
-    }
+    })
     this.loadRecipes()
   }
 

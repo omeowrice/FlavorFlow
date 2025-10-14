@@ -1,0 +1,128 @@
+
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-md-12">
+                <h1 class="text-center">My Inventory</h1>
+                <p class="text-center">Manage your groceries here!</p>
+            </div>
+        </div>
+        <br>
+        
+
+        <div class="row">
+            <div class="col-md-12">
+                <a routerLink="/inventory/new-34898212"><button class="btn-primary btn align-items-end">Add Item</button></a>
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col-md-12 align-items-center justify-content-center">
+                <div class="css-main-container">
+                    <div class="row p-3">
+                        <div class="col-md-12">
+                                <input type="text" name="search" id="" placeholder="🔎Search by Item Name, User-Id, Item Id" class="form-control g-3 border-primary"
+                                 [ngModel]="filters().search" (ngModelChange)="onSearchBarChange('search',$event)">
+                        </div>
+                    </div>
+                    <div class="row px-3 py-2">
+        
+                        <div class="col-md-3"> 
+                            <select name="filt_category" id="" class="form-select w-30  bg-light" [ngModel]="filters().filt_category" (ngModelChange)="onSearchBarChange('filt_category',$event)">
+                                <option disabled selected value="">☰ Category</option>
+                                <option [value]="category" *ngFor="let category of categoryOptions">{{category}}</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <select name="filt_location" id="" class="form-select w-30  bg-light" [ngModel]="filters().filt_location" (ngModelChange)="onSearchBarChange('filt_location',$event)">
+                                <option disabled selected value="">☰ Location</option>
+                                <option [value]="location" *ngFor = "let location of locationOptions">{{location}}</option>
+                            </select>
+                        </div>
+                        <div class="col-md-5 justify-content-end d-flex">
+                            <a routerLink="/inventory-34898212"><button type="button" class="btn btn-primary m-2" (click)="clearFilter()">Clear Filter</button></a>
+                        </div>
+                    </div>
+                    
+                    <div class="row pt-5">
+                    <div class="table-responsive">
+                    <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Inventory ID</th>
+                            <th>User ID</th>
+                            <th>Name</th>
+                            <th>Quantity</th>
+                            <th>Unit</th>
+                            <th>Category</th>
+                            <th>Purchase Date</th>
+                            <th>Expiration Date</th>
+                            <th>Location</th>
+                            <th>Cost</th>
+                            <th>Created Date</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                            <tr *ngFor = "let item of allitems()">
+                                <td class="text-danger font-monospace">{{ item.inventoryId }}</td>
+                                <td>{{ item.userId }}</td>
+                                <td class="text-emphasis fw-bold">{{ item.ingredientName }}</td>
+                                <td>{{ item.quantity }}</td>
+                                <td><span class="badge bg-info bg-opacity-25 text-info-emphasis w-100">{{ item.unit }}</span></td>
+                                <td><span class="badge bg-primary bg-opacity-25 text-primary w-100">{{ item.category}}</span></td>
+                                <td>{{ item.purchaseDate | date:"mediumDate" }}</td>
+                                @if((item.expirationDate | expiryDays:"color") === "red"){
+                                    <td class="bg-danger bg-opacity-50">
+                                        {{item.expirationDate | date:"mediumDate"}} 
+                                        <span class="badge bg-danger p-2">
+                                        {{item.expirationDate | expiryDays}}
+                                        </span>
+                                    </td>
+                                } 
+                                @else if((item.expirationDate | expiryDays:"color") === "yellow"){
+                                    <td class="bg-warning bg-opacity-50">
+                                        {{item.expirationDate | date:"mediumDate"}} 
+                                        <span class="badge bg-warning p-2">
+                                        {{item.expirationDate | expiryDays}}
+                                        </span>
+                                    </td>
+                                } 
+                                @else {
+                                <td>
+                                    {{item.expirationDate | date:"mediumDate"}} 
+                                </td>
+                                }
+                               
+                                <td>{{ item.location }}</td>
+                                <td>${{ item.cost }}</td>
+                                <td>{{ item.createdDate | date:"mediumDate" }}</td>
+                                <td>
+                                        <button (click)="openConfirmationDialog(confirmationModal, item.inventoryId)" class="btn btn-sm btn-danger w-100 mb-2">Delete</button>
+                                        <button (click)="editItem(item.inventoryId)" class="btn btn-sm btn-warning w-100 mb-2">Edit</button>
+                                </td>
+                            </tr>
+                    </tbody>
+                    </table>
+                    </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <ng-template #confirmationModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Confirmation</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+  </div>
+  <div class="modal-body">
+    <p>Are you sure you want to delete this item?</p>
+    <p><small class="text-muted">This action cannot be undone.</small></p>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-danger" (click)="modal.close('yes')">Yes, Proceed</button>
+    <button type="button" class="btn btn-secondary" (click)="modal.close('no')">Cancel</button>
+  </div>
+</ng-template>

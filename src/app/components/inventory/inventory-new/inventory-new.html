@@ -1,0 +1,156 @@
+
+
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-md-12">
+                <h1 class="text-center">Add New Item</h1>
+                <p class="text-center">Add a new item to your inventory</p>
+            </div>
+        </div>
+        <br>
+        <div class="addition-container">
+        @if (errorMessage){
+                <div class="row rounded my-2 p-3 bg-danger bg-opacity-25 text-danger " style="white-space: pre-line;">
+                    <div class="col-md-12">
+                    {{ errorMessage}}
+                    </div>
+                </div>
+        } 
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <h3>🔹Basic Information</h3>
+
+                        <!-- Ingredient Name -->
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label for="ingredientName" class="form-label my-2">Item Name
+                                    <span class="text-danger">*</span><br>
+                                    <span class="small">(Please write it in singular form)</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    name="ingredientName" 
+                                    class="form-control g-3" 
+                                    required 
+                                    [(ngModel)]="newItem.ingredientName"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Category + Location -->
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="category" class="form-label my-2">Category
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <select name="category" class="form-select" required [(ngModel)]="newItem.category">
+                                    <option value="" disabled selected >Select...</option>
+                                    @for( category of categoryOptions ; track $index){
+                                        <option [value]="category">{{category}}</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="location" class="form-label my-2">Storage Location
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <select name="location" class="form-select" required [(ngModel)]="newItem.location">
+                                    <option value="" disabled selected >Select...</option>
+                                    @for ( location of locationOptions; track $index){
+                                        <option [value]="location">{{location}}</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Quantity + Unit + Cost -->
+                        <div class="row">
+                            <div class="col-md-4">
+                                <label for="quantity" class="form-label my-2">Quantity
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <input 
+                                    type="number" 
+                                    name="quantity" 
+                                    class="form-control g-3" 
+                                    step="0.01" 
+                                    required 
+                                    [(ngModel)]="newItem.quantity"
+                                />
+                                <span style="font-size: small; color: grey;">(allows 2 decimal places)</span>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="unit" class="form-label my-2">Unit
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <select name="unit" class="form-select" required [(ngModel)]="newItem.unit">
+                                    <option value="" selected disabled>Select...</option>
+                                    @for( unit of unitOptions; track $index){
+                                        <option [value]="unit">{{unit}}</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="cost" class="form-label my-2">Cost
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <input 
+                                    type="number" 
+                                    name="cost" 
+                                    class="form-control g-3" 
+                                    step="0.01" 
+                                    required 
+                                    [(ngModel)]="newItem.cost"
+                                >
+                            </div>
+                        </div>
+
+                        <br>
+                        <h3>🔹Dates</h3>
+
+                        <!-- Dates -->
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="purchaseDate" class="form-label my-2">Purchase Date
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <input 
+                                    type="date" 
+                                    name="purchaseDate" 
+                                    class="form-control g-3" 
+                                    required 
+                                    [(ngModel)]="newItem.purchaseDate"
+                                >
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="expirationDate" class="form-label my-2">Expiration Date
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <input 
+                                    type="date" 
+                                    name="expirationDate" 
+                                    class="form-control g-3" 
+                                    required 
+                                    [(ngModel)]="newItem.expirationDate"
+                                >
+                            </div>
+                        </div>
+
+                        <br>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12 align-items-end text-end p-3">
+                        <a routerLink="/inventory/all-34898212"><button class="btn btn-secondary" type="button">Back</button></a>
+                        <button (click)="addItem()" class="btn btn-primary">Add Item</button>
+                    </div>
+                </div>
+        </div>
+    </div>
+

@@ -25,7 +25,8 @@
                             <input type="text" name="search" 
                                 placeholder="🔎Search by Recipe Title, Chef, Ingredients, Cuisine Type..."
                                 class="form-control g-3 border-primary"
-                                [(ngModel)] = "filters.search">
+                                [(ngModel)] = "filters().search"
+                                (ngModelChange)="onSearchBarChange('search',$event)">
                         </div>
                         
                     </div>
@@ -57,32 +58,34 @@
                     <div class="row px-3 py-2">
                         <div class="col-md-2">
                             <input type="number" name="min_prepTime" id="" class="form-control bg-light" placeholder="Min. Prep Time"
-                            [(ngModel)] = "filters.min_prepTime">
+                            [(ngModel)] = "filters().min_prepTime"
+                            (ngModelChange)="onSearchBarChange('min_prepTime',$event)">
                         </div>
                         <div class="col-md-2">
                                <input type="number" name="max_prepTime" id="" class="form-control bg-light" placeholder="Max. Prep Time"
-                               [(ngModel)] = "filters.max_prepTime">
+                               [(ngModel)] = "filters().max_prepTime"
+                               (ngModelChange)="onSearchBarChange('max_prepTime',$event)">
                         </div>
                         <div class="col-md-2">
-                            <select [(ngModel)]="filters.filt_cuisineType" class="form-select bg-light">
+                            <select [(ngModel)]="filters().filt_cuisineType" (ngModelChange)="onSearchBarChange('filt_cuisineType',$event)" class="form-select bg-light">
                             <option value="" disabled selected></option>
                             <option [value]="cuisine"*ngFor="let cuisine of cuisineOptions">{{ cuisine }}</option>
                             </select>
                         </div>
                         <div class="col-md-2">
-                            <select name="filt_difficulty" class="form-select bg-light" [(ngModel)]="filters.filt_difficulty">
+                            <select name="filt_difficulty" class="form-select bg-light" [(ngModel)]="filters().filt_difficulty" (ngModelChange)="onSearchBarChange('filt_difficulty',$event)">
                                 <option value='' disabled selected></option>
                                 <option [value]="difficulty" *ngFor = "let difficulty of difficultyOptions ">{{difficulty}}</option>
                             </select>
                         </div>
                         <div class="col-md-2">
-                            <select name="filt_chef" class="form-select bg-light" [(ngModel)] = "filters.filt_chef">
+                            <select name="filt_chef" class="form-select bg-light" [(ngModel)] = "filters().filt_chef" (ngModelChange)="onSearchBarChange('filt_chef',$event)">
                                 <option selected value="">All</option>
                                 <option [value]="currentUser.userId" >Mine</option>
                             </select>
                         </div>
                         <div class="col-md-2">
-                            <select name="sorting" id="" class="form-select bg-light" [(ngModel)]="filters.sorting">
+                            <select name="sorting" id="" class="form-select bg-light" [(ngModel)]="filters().sorting" (ngModelChange)="onSearchBarChange('sorting',$event)">
                                 <option value="" disabled >Sort By...</option>
                                 <option value="mealType" >Meal Type</option>
                                 <option value="cuisineType" >Cuisine Type</option>
@@ -91,7 +94,7 @@
                             </select>
                         </div>
                         <div class="col-md-5 align-items-end justify-content-end">
-                            <button class="btn bg-primary text-white m-2" (click)="search()">Search</button>
+                            <!-- <button class="btn bg-primary text-white m-2" (click)="search()">Search</button> -->
                             <button class="btn btn-primary m-2" (click)="clearFilter()">Clear Filter</button>
                         </div>
                     </div>
