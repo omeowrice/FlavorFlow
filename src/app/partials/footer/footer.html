@@ -1,4 +1,4 @@
-<footer class="bg-dark text-light mt-5 py-4 border-top border-secondary d-flex w-100">
+<footer class="bg-dark text-light py-4 border-top border-secondary d-flex w-100">
   <div class="container-fluid px-4">
     <div class="row">
       <div class="col-md-6 mb-3">
@@ -12,16 +12,21 @@
           kitchens.
         </p>
       </div>
-
+      
+      @if(auth.isLoggedIn()){
       <div class="col-md-3 mb-3">
         <h6 class="border-bottom border-secondary pb-1">Quick Links</h6>
         <ul class="list-unstyled mb-0 small">
-          <!-- <li><a routerLink="/inventory/dashboard-34898212" class="text-light text-decoration-none">Dashboard</a></li>
+          <li><a routerLink="/home-34898212" class="text-light text-decoration-none">Home</a></li>
+          @if(auth.role === "chef"){
           <li><a routerLink="/recipes-34898212" class="text-light text-decoration-none">Recipes</a></li>
-          <li><a routerLink="/inventory-34898212" class="text-light text-decoration-none">Inventory</a></li> -->
+          }
+          <li><a routerLink="/inventory-34898212" class="text-light text-decoration-none">Inventory</a></li>
         </ul>
       </div>
-
+    } @else {
+      <div class="col-md-3 mb-3" ></div>
+    }
       <!-- Right Column -->
       <div class="col-md-3 mb-3">
         <h6 class="border-bottom border-secondary pb-1">Information</h6>

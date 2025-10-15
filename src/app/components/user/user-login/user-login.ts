@@ -27,11 +27,9 @@ export class UserLogin {
       this.db.login(this.loginUser)
       .subscribe({
         next:(response:any)=>{
-          alert("user successfully logged in")
+          alert("Logged In Successfully")
           // Store user data and navigate to home
           this.db.loginAs(response.user)
-          console.log("after log in, check isLoggedIn", this.db.userInfo)
-          console.log("isloggedin", this.db.isLoggedIn())
           const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/home-34898212'
           this.router.navigateByUrl(returnUrl)
         },

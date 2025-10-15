@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { UserDb } from '../../services/user-db';
 
 @Component({
   selector: 'app-footer',
@@ -8,5 +9,5 @@ import { RouterLink } from '@angular/router';
   styleUrl: './footer.css'
 })
 export class Footer {
-
+  public auth = inject(UserDb)
 }

@@ -86,7 +86,7 @@ const validateRecipe = (req, res, next) => {
     if (errors.length > 0) {
         return res.status(400).json({
                 error:"Validation Error",
-                message: errors.join(' ')
+                message: errors.join('\n')
             })
     }
 

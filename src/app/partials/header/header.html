@@ -1,7 +1,13 @@
 <nav class="navbar navbar-dark bg-dark w-100 p-3 mb-5 position-absolute d-flex" style="top:0; left:0; right:0; padding-left: 30px;">
-        <a class="navbar-brand" routerLink="/home-34898212">
+        @if(service.isLoggedIn()){
+            <a class="navbar-brand" routerLink="/home-34898212">
+                <img src="logo.png" width="60" height="60" alt="logo">
+            </a>
+        } @else {
+        <a class="navbar-brand" routerLink="/login-34898212">
             <img src="logo.png" width="60" height="60" alt="logo">
         </a>
+        }
         <ul class="navbar-nav me-auto d-flex flex-row mr-auto">
         @if (service.isLoggedIn()){
             <li class="nav-item px-2">

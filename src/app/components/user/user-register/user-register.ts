@@ -15,6 +15,7 @@ export class UserRegister {
 
     private db = inject(UserDb)
     private router = inject(Router)
+    public errorMessage:string = ''
 
     public newUser:User = {
       email: '',
@@ -33,7 +34,7 @@ export class UserRegister {
             this.router.navigate(["login-34898212"])
           },
           error: (error)=>{
-            alert(error.message)
+            this.errorMessage = error.error.message
           }
         })
     }

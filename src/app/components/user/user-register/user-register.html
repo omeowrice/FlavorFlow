@@ -11,6 +11,15 @@
                 <div class="row">
                     <div class="col-md-12">
                         <h3>🔹New User Information</h3>
+                        @if ( errorMessage ){
+                            <div class="row"  style="white-space: pre-line;">
+                                <div class="col-md-12">
+                                    <div class="alert alert-danger" >
+                                        {{errorMessage}}
+                                    </div>
+                                </div>
+                            </div>
+                        }
                         <div class="row">
                             <div class="col-md-12">
                                 <label for="fullname" class="form-label my-2">Full Name
@@ -59,7 +68,7 @@
 
                 <div class="row">
                     <div class="col-md-12 align-items-end text-end p-3">
-                        <button class="btn btn-secondary" type="button" routerLink="/login">Back</button>
+                        <button class="btn btn-secondary" type="button" routerLink="/login-34898212">Back</button>
                         <button (click)="addNewUser()" class="btn btn-primary">Submit</button>
                     </div>
                 </div>

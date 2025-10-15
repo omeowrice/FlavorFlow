@@ -1,12 +1,9 @@
 /* You can add global styles to this file, and also import other style files */
 /* You can add global styles to this file, and also import other style files */
 
-html, body{
+body, app-root {
     height:100%;
-    margin:0
-}
-body {
-    min-height: 100%;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
     background-color: #ebf3ff;
@@ -14,19 +11,24 @@ body {
     padding-top: 100px;
 }
 
-/* app-shell is the main area between header and footer */
 .app-shell {
-    flex: 1 0 auto; /* expand to fill available space */
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 40px 0px 40px 0px; /* gap from header and breathing room */
-    background-color: #ebf3ff;
+  flex: 1 0 auto;             /* expand to fill vertical space */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 40px 10px;         /* vertical gap + slight side padding */
+  background-color: #ebf3ff;
 }
 
-.main-content {
-    width: 100%;
-    max-width: 1100px; /* center and constrain content globally */
+/* Bootstrap container overrides */
+.container-fluid {
+  width: 100%;
+  margin: 0 auto;             /* center horizontally */
+  padding: 20px;              /* inner padding */
+  box-sizing: border-box;
+  background: transparent;    /* inherits bg */
+  min-width: 90vw;
 }
 
 .css-main-container {
@@ -55,7 +57,11 @@ body {
     display: block;
     width:100%;
 }
-
+/* .width-extend {
+  width: 90%;      
+  max-width: 90vw;
+  margin: 0 auto;            
+} */
 /*Only Used for Header of the Website */
 h1 {
     font-weight: bolder;

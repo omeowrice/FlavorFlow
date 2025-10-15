@@ -15,6 +15,9 @@ export class Header {
   logout(){
       this.service.logout()
       this.service.nglogout()
+      alert("Logged Out Successfully")
+    this.router.navigate(["login-34898212"])
+      
   }
 
 

@@ -2,7 +2,6 @@ const express = require("express")
 const router = express.Router()
 const UserInventory = require("../models/UserInventory")
 const Counter = require("../models/Counter")
-const Recipe = require('../models/Recipe')
 const validateInventoryItem = require("../middleware/inventory_middleware")
 
 const isLoggedIn = (req, res, next) => {
@@ -14,10 +13,6 @@ const isLoggedIn = (req, res, next) => {
     }
     next();
 };
-
-router.get("/dashboard",isLoggedIn, async(req,res)=>{
-    console.log("uh")
-})
 
 //get inventory by id
 router.get("/:id", isLoggedIn, async(req,res)=>{
@@ -75,67 +70,6 @@ router.get("/",isLoggedIn,async (req,res)=>{
         return res.status(500).json({error:'Server Error',message:'An error occured'})
     }
 })
-
-router.get("/dash-stats",isLoggedIn,async(req,res)=>{
-    try{
-        const inventory = await UserInventory.countDocuments()
-        console.log(inventory)
-        return res.status(200).json(inventory)
-
-    }catch(error){
-        console.log(error)
-    }
-})
-
-// router.get("/dashboard",isLoggedIn,async(req,res)=>{
-//     try{
-//         console.log("FINALLY IN ROUTER")
-//         const today = new Date()
-//         const afterThreeDays = new Date(today)
-//         afterThreeDays.setDate(today.getDate() + 3)
-
-//         const inventory = await UserInventory.countDocuments()
-//         let expiring = await UserInventory.find({
-//             expirationDate:{
-//                 $gte:today,
-//                 $lte:afterThreeDays
-//             }
-//         })
-
-//         let lowstock = await UserInventory.find({
-//             quantity : {
-//                 $lt :  2
-//             }
-//         })
-//         let totalValue = await UserInventory.aggregate([
-//             {
-//                 $group : {
-//                     _id: null,
-//                     totalValue: {$sum:"$cost"}
-//                 }
-//             }
-//         ])
-
-//         if(totalValue.length !== 0){
-//             totalValue = totalValue[0].totalValue
-//         } else{
-//             totalValue = 0
-//         }
-
-//          const responseData = {
-//             lowstock: lowstock,
-//             totalValue: totalValue,
-//             items: inventory,
-//             expiring
-//         };
-        
-//         return res.status(200).json(responseData);
-
-
-//     }catch(error){
-//         console.log(error)
-//     }
-// })
 
 
 router.post("/new", isLoggedIn, validateInventoryItem, async (req,res)=>{
@@ -255,7 +189,7 @@ router.put("/edit/:id", isLoggedIn, validateInventoryItem, async (req,res)=>{
             console.log(errors)
             return res.status(400).json({
                 error:"Validation Error",
-                message: errors.join(' ')
+                message: errors.join('\n')
             })
         }
 
@@ -272,7 +206,7 @@ router.put("/edit/:id", isLoggedIn, validateInventoryItem, async (req,res)=>{
     }
 })
 
-router.delete("/delete/:id", async (req,res)=>{
+router.delete("/delete/:id", isLoggedIn,  async (req,res)=>{
     let id = req.params.id.trim()
     try{
         const inventory = await UserInventory.findOne({inventoryId:id})
@@ -294,5 +228,6 @@ router.delete("/delete/:id", async (req,res)=>{
     }
 
 })
+
 
 module.exports = router

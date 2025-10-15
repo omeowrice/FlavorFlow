@@ -6,5 +6,19 @@
                 This page does not exist.
             </div>
         </div>
+         @if(auth.isLoggedIn()){
+            <div class="row">
+                <div class="col-md-12 text-center align-contents-centre">
+                    <button routerLink = "/home-34898212" class="btn btn-primary">Back to Home</button>
+                </div>
+            </div>
+        }@else {
+            <div class="row p-5">
+                <div class="col-md-12 text-center align-contents-centre">
+                    <h3>Please Login First</h3>
+                    <button routerLink = "/login-34898212" class="btn btn-primary">Login</button>
+                </div>
+            </div>
+        }
         <br>
  

@@ -37,7 +37,7 @@ const isChef = (req, res, next) => {
 };
 
 //Get Recipe By ID
-router.get("/:id",async(req,res)=>{
+router.get("/:id", isChef, async(req,res)=>{
     let id = req.params.id
     try{
         const recipe = await Recipe.findOne({recipeId:id})
@@ -56,7 +56,7 @@ router.get("/:id",async(req,res)=>{
 })
 
 //translate
-router.post("/translate", async (req,res)=>{
+router.post("/translate", isChef, async (req,res)=>{
     const { text , targetLanguageCode } = req.body
     let translated;
 
@@ -80,7 +80,7 @@ router.post("/translate", async (req,res)=>{
 
 })
 
-router.post("/nutrition-analysis", async (req,res)=>{
+router.post("/nutrition-analysis", isChef,  async (req,res)=>{
     const { 
         title, 
         mealType, 
@@ -197,7 +197,7 @@ router.get("/", isChef, async (req,res)=>{
 
 
 //Delete Recipe By ID
-router.delete("/delete/:recipeId", async (req,res)=>{
+router.delete("/delete/:recipeId", isChef, async (req,res)=>{
     const recipeid = req.params.recipeId.trim()
     try{
         const recipe = await Recipe.findOne({recipeId:recipeid})
@@ -384,7 +384,7 @@ router.put("/edit/:recipeId", isChef, validateRecipe, async (req,res) => {
             console.log(errors)
             return res.status(400).json({
                 error:"Validation Error",
-                message: errors.join(' ')
+                message: errors.join('\n')
             })
         }
         
