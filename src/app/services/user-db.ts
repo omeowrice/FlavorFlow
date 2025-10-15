@@ -27,7 +27,7 @@ export class UserDb {
                 this.loginAs(user)
             },
             error:(error)=>{
-                console.log('no active session')
+                console.log('no user logged in')
             }
         })
     }

@@ -1,0 +1,87 @@
+
+
+    <div class="container-fluid">
+        <div class="row justify-content-center py-4">
+            <div class="col-md-12">
+                <h1 class="text-center fw-bolder fs-1">FlavorFlow</h1>
+                <h3 class="text-center fw-light fs-4">Welcome Back, <br>{{currentUser.userId}} - {{currentUser.fullname}} <br> ({{currentUser.email}})</h3>
+            </div>
+        </div>
+
+        <div class="row>">
+            <div class="col-md-12">
+                <div class="css-main-container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h3 class="text-center">Your Recipe Hub at a Glance</h3>
+                        </div>
+                    </div>
+
+                    <div class="row justify-content-center align-items-center py-5">
+                        <div class="col-md-2 bg-warning border rounded text-white py-5 text-center mx-2">
+                            <h2>{{totalItems}}</h2>
+                            Inventory Items
+                        </div>
+                            <div class="col-md-2 bg-success border rounded text-white py-5 text-center mx-2">
+                                <h2>{{totalUsers}}</h2>
+                                Total Users
+                            </div>
+                           <div class="col-md-2 bg-primary border rounded text-white py-5 text-center mx-2">
+                            <h2>{{totalRecipes}}</h2>
+                            Total Recipes
+                            </div>
+                        
+
+                    </div>
+
+                    <br>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h3 class="text-center">Quick Actions</h3>
+                        </div>
+                    </div>
+                    <div class="row justify-content-center align-items-start text-center py-3">
+                        <div class="col-md-4">
+                            <div class="border border-success rounded-4 p-3">
+                                <div class="fw-bold p-2">Inventory Actions</div>
+                                <div class="p-3">
+                                    <button class="btn btn-success w-100" routerLink='/inventory/dashboard-34898212'>📦 Inventory Dashboard</button>
+                                </div>
+                                <div class="p-3">
+                                    <button class="btn btn-success w-100" routerLink='/inventory-34898212'>🍱 View All Inventory</button>
+                                </div>
+                                <div class="p-3">
+                                    <button class="btn btn-success w-100" routerLink='/inventory/new-34898212'>➕ Add New Item</button>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        @if (auth.role === "chef"){
+                            <div class="col-md-4">
+                            <div class="border border-primary rounded-4 p-3">
+                                <div class="fw-bold p-2">Recipe Actions</div>
+                                <div class="p-3">
+                                    <button class="btn btn-primary w-100" routerLink="/recipes-34898212">📖 View All Recipes</button>
+                                </div>
+                                <div class="p-3">
+                                    <button class="btn btn-primary w-100" routerLink='/recipes/new-34898212'>➕ Add New Recipe</button>
+                                </div>
+                                
+                            </div>
+                            </div>
+                         } 
+
+
+
+                        
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12" style="font-size: small;">
+                            <p>Created By: Gwendolyn Ting Zi Qing 34898212</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>

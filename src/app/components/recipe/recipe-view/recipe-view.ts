@@ -12,6 +12,9 @@ import { io , Socket } from 'socket.io-client'
   styleUrl: './recipe-view.css'
 })
 export class RecipeView {
+    audioErrorMessage = ""
+    nutritionErrorMessage =''
+    TranslationErrorMessage =''
      recipeId:string|null = null
      isLoading = false
      nutritionalInfo = ""
@@ -19,9 +22,11 @@ export class RecipeView {
      translationLoading = false
      translated = ''
 
+     private audio:any|null = null
+     public volume = 1;
      audioLoadingError = ''
      audioPlaying = false
-     audioButtonText:string = "Play"
+
     private socket:Socket;
     private service = inject(RecipeDb)
     private currentRoute = inject(ActivatedRoute)
@@ -81,15 +86,52 @@ export class RecipeView {
         } else {
           const blob = new Blob([data.audio], {type:'audio/mpeg'})
           const audioURL = URL.createObjectURL(blob)
-          const audio = new Audio(audioURL)
-          audio.play()
-          audio.addEventListener('ended',()=>{
-            this.audioPlaying = false
-            this.audioButtonText = "Play"
-          })
+          this.audio = new Audio(audioURL)
+          this.audio.volume = this.volume
+          
+          this.playAudio()
 
         }
       })
+    }
+
+    playAudio(){
+      if(!this.audio){
+        this.audioPlaying = true
+        const capsulated = {
+            text: this.recipeToView.instructions.join(" ")
+          }
+        this.socket.emit('requestAudio', capsulated)
+      } else {
+        this.audio.play()
+        this.audioPlaying = true
+        this.audio.addEventListener('ended',()=>{
+            this.audioPlaying = false
+          })
+
+      }
+    }
+
+    pauseAudio(){
+      if(!this.audio) return
+      if(this.audioPlaying){
+        this.audioPlaying = false
+        this.audio.pause()
+      }
+    }
+
+    stopAudio(){
+      if(!this.audio)return
+      this.audio.pause()
+      this.audio.currentTime = 0
+      this.audioPlaying = false
+    }
+
+    setVolume(value:number){
+      this.volume = value
+      if (this.audio){
+        this.audio.volume = value
+      }
     }
   
 
@@ -156,7 +198,6 @@ export class RecipeView {
       this.service.aiIntegration(this.recipeToView)
       .subscribe({
         next:(data:any) => {
-          console.log(data)
           this.nutritionalInfo = data
           this.isLoading = false
         },
@@ -198,14 +239,9 @@ export class RecipeView {
         })
     }
 
-    textToSpeech(){
-        this.audioPlaying = true
-        this.audioButtonText = "Speaking"
-        const capsulated = {
-          text: this.recipeToView.instructions.join(" ")
-        }
-        this.socket.emit('requestAudio', capsulated)
-    }
+    
+
+
 
 
 }

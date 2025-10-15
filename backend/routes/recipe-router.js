@@ -80,6 +80,44 @@ router.post("/translate", async (req,res)=>{
 
 })
 
+router.post("/nutrition-analysis", async (req,res)=>{
+    const { 
+        title, 
+        mealType, 
+        ingredients ,
+        instructions 
+    } = req.body;
+    const inputAiquery = `You are a nutrition and health expert. Analyze the overall healthiness of the following recipe and provide constructive improvement suggestions.
+
+    Recipe Details:
+    - Title: ${title}
+    - Meal Type: ${mealType}
+    - Ingredients: ${ingredients}
+    - Instructions: ${instructions}
+    Your response must begin with a bolded health rating line in this exact format:
+    Health Rating Score: X/10
+
+    After that, structure your response clearly into these sections and do not bold the headings, just separate them line by line will do:
+    1. Health Analysis: Describe key health concerns (e.g., sodium, saturated fat, sugar, portion size).
+    2. Nutritional Positives: Mention any beneficial ingredients or aspects.
+    3. Suggestions for Improvement: Offer realistic, healthier substitutions or preparation adjustments.
+    4. Summary: Provide a 1–2 sentence summary on when and for whom this dish might be suitable.
+
+    Keep the tone helpful, factual, and non-judgmental.
+    `
+    
+    try{
+        let response = await ai.models.generateContent({
+        model:"gemini-2.5-flash",
+        contents:inputAiquery
+        })
+        const result = response.text
+        return res.status(200).json(result)
+    }catch(error){
+        console.log(error)
+    }
+    
+})
 
 // Get all recipes + filtering
 router.get("/", isChef, async (req,res)=>{
