@@ -47,12 +47,11 @@ export class InventoryDb {
     }
 
     getInventoryDashboard(){
-      console.log("Making request to:", url + "/dashboard");
-      return this.http.get(url + "/dashboard",{withCredentials:true})
+      return this.http.get("/api/dashboard")
     }
 
     getCategories(){
-      return this.http.get(url + "/categories", {withCredentials:true})
+      return this.http.get(url + "/categories")
     }
   
 }

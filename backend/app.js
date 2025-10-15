@@ -7,20 +7,8 @@ const Recipe = require('./models/Recipe')
 const UserInventory = require("./models/UserInventory")
 
 const app = express()
-
-//socket.io Configuration
-const { Server } = require('socket.io')
-const { createServer } = require('http')
-const server = createServer(app)
-
-const io = new Server(server, {})
-
 app.use(express.json())
 app.use(express.static("./dist/assignment-3/browser"))
-
-//Text to Speech Configurations
-const textToSpeech = require("@google-cloud/text-to-speech")
-const t2sClient = new textToSpeech.TextToSpeechClient()
 
 //routes
 const recipeRouter = require('./routes/recipe-router')
@@ -37,6 +25,20 @@ app.use("/api",integrationRouter)
 /*                                         */
 
 app.set("userCredentials",null)
+
+
+//socket.io Configuration
+const { Server } = require('socket.io')
+const { createServer } = require('http')
+const server = createServer(app)
+
+const io = new Server(server, {})
+
+//Text to Speech Configurations
+const textToSpeech = require("@google-cloud/text-to-speech")
+const t2sClient = new textToSpeech.TextToSpeechClient()
+
+
 
 //start server
 async function startServer(){
