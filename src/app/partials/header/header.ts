@@ -17,8 +17,14 @@ export class Header {
 
   logout(Modal:any){
       this.service.logout()
-      this.service.nglogout()
-      this.openNotificationDialog(Modal)
+      .subscribe({
+        next: (data:any)=>{
+        this.service.nglogout()
+        this.openNotificationDialog(Modal)
+      }, 
+      error:(error)=>{
+        console.log(error)
+      }})
       
   }
 

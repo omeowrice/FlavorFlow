@@ -66,6 +66,11 @@ const userSchema = mongoose.Schema({
         required:[true,"Phone Number is required"],
         trim:true,
         match: [/^\+61 \d{9}$/,"Phone number must be a valid phone number format, +61 XXXXXXXXX"]
+    },
+
+    isLoggedIn:{
+        type:Boolean,
+        default:false
     }
 },
     {

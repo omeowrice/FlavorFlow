@@ -73,7 +73,7 @@ export class UserDb {
     }
 
     logout() {
-        return this.http.post(url + "/logout",httpOptions);
+        return this.http.post(url + "/user/logout",httpOptions);
     }
 
     getCurrentUser(){

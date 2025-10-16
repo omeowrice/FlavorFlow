@@ -10,7 +10,6 @@ import { AccessDenied } from './components/errors/access-denied/access-denied';
 import { InventoryEdit } from './components/inventory/inventory-edit/inventory-edit';
 import { InventoryList } from './components/inventory/inventory-list/inventory-list';
 import { InventoryNew } from './components/inventory/inventory-new/inventory-new';
-import { InventoryDashboard } from './components/inventory/inventory-dashboard/inventory-dashboard';
 import { Homepage } from './components/homepage/homepage';
 import { allPagesGuard } from './guards/all-pages-guard';
 import { chefPagesGuard } from './guards/chef-pages-guard';
@@ -26,7 +25,6 @@ export const routes: Routes = [
             { path: "inventory-34898212", component: InventoryList},
             { path: "inventory/new-34898212", component: InventoryNew},
             { path: "inventory/edit-34898212/:id", component: InventoryEdit},
-            { path: "inventory/dashboard-34898212", component:InventoryDashboard},
             { 
                 path: "",
                 canActivateChild:[chefPagesGuard],

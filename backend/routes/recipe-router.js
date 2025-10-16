@@ -2,6 +2,7 @@ const express = require("express")
 const router = express.Router()
 const Recipe = require("../models/Recipe");
 const Counter = require("../models/Counter")
+const User = require("../models/User")
 const validateRecipe = require("../middleware/recipe_middleware")
 
 //Gemini Configurations
@@ -18,15 +19,16 @@ const location = 'global';
 
 //Middleware validation
 //ensure that only users with role "chef" can access the pages here
-const isChef = (req, res, next) => {
-    if (req.app.get("userCredentials") === null) {
+const isChef = async (req, res, next) => {
+    const user = await User.findOne({isLoggedIn:true})
+    if (!user) {
         return res.status(401).json({
             error: "Unauthorized Error",
             message: "Please login first"
         });
     }
 
-    if (req.app.get("userCredentials").role !== "chef") {
+    if (user.role !== "chef") {
         return res.status(403).json({
             error: "Forbidden",
             message: "Only Chefs can access this resource"
@@ -200,6 +202,7 @@ router.get("/", isChef, async (req,res)=>{
 router.delete("/delete/:recipeId", isChef, async (req,res)=>{
     const recipeid = req.params.recipeId.trim()
     try{
+        const currentUser = await User.findOne({isLoggedIn:true})
         const recipe = await Recipe.findOne({recipeId:recipeid})
         if(!recipe){
             return res.status(404).json({
@@ -209,6 +212,13 @@ router.delete("/delete/:recipeId", isChef, async (req,res)=>{
         }
 
         const recipeName = recipe.title
+        if(recipe.userId !== currentUser.userId){
+            return res.status(403).json({
+                error:"Forbidden",
+                message:"You do not have permission to delete this recipe"
+            })
+        }
+
         await Recipe.deleteOne({recipeId:recipe.recipeId})  
         res.status(200).json({
             message:`${recipeName} has been deleted successfully!`
@@ -261,12 +271,15 @@ router.post("/new", isChef, validateRecipe, async(req,res)=>{
         .map(i => i.trim())
         .filter(i => i.length >0)
 
+        //getloggedin user
+        const user = await User.findOne({isLoggedIn:true})
+
         //add New Recipe
         const newRecipe = new Recipe({
             recipeId: newRecipeId,
-            userId: req.app.get("userCredentials").userId,
+            userId: user.userId,
             title: title,
-            chef: req.app.get("userCredentials").fullname,
+            chef: user.fullname,
             ingredients: final_ingredients,
             instructions: arr_instructions,
             mealType: mealType,
@@ -324,6 +337,14 @@ router.put("/edit/:recipeId", isChef, validateRecipe, async (req,res) => {
             return res.status(404).json({
                 error:"Not Found",
                 message:"Recipe not found"
+            })
+        }
+
+        const user = await User.findOne({isLoggedIn:true})
+        if(findRecipe.userId !== user.userId ){
+            return res.status(403).json({
+                error:"Forbidden",
+                message:"You do not have permission to edit this recipe"
             })
         }
 

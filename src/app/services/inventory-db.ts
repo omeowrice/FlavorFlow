@@ -46,7 +46,4 @@ export class InventoryDb {
       return this.http.get(url, {params})
     }
 
-    getInventoryDashboard(){
-      return this.http.get("/api/dashboard")
-    }
 }

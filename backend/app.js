@@ -14,18 +14,13 @@ app.use(express.static("./dist/assignment-3/browser"))
 const recipeRouter = require('./routes/recipe-router')
 const inventoryRouter = require('./routes/inventory-router')
 const userRouter = require('./routes/user-router')
-const integrationRouter = require('./routes/integration-router')
 
 
 /*      ADDED API TO THE ROUTES          */
 app.use("/api/inventory",inventoryRouter)
 app.use("/api/recipes",recipeRouter)
 app.use("/api/user",userRouter)
-app.use("/api",integrationRouter)
 /*                                         */
-
-app.set("userCredentials",null)
-
 
 //socket.io Configuration
 const { Server } = require('socket.io')
@@ -39,11 +34,17 @@ const textToSpeech = require("@google-cloud/text-to-speech")
 const t2sClient = new textToSpeech.TextToSpeechClient()
 
 
+app.set("loggedIn",false)
 
 //start server
 async function startServer(){
     try{
         await connect()
+
+        await User.updateMany(
+            { isLoggedIn: true },
+            { $set: { isLoggedIn: false } }
+        )
 
         server.listen(8080,()=>{
             console.log("Server is running")
@@ -85,8 +86,8 @@ io.on("connection", socket => {
 })
 
 //get currently logged in user
-app.get('/api/user', (req, res) => {
-    const user = req.app.get("userCredentials")
+app.get('/api/user', async (req, res) => {
+    const user = await User.findOne({isLoggedIn:true})
     if (!user) {
         return res.status(401).json({
             error: 'Unauthorized Error',
@@ -106,7 +107,7 @@ app.get('/api/user', (req, res) => {
 //logged in homepage stats
 app.get('/api/home', async(req, res) => {
     try{
-        const user = req.app.get("userCredentials")
+        const user = await User.findOne({isLoggedIn:true})
         if(!user){
             return res.status(401).json({
                 error:"Unauthorized Error",
@@ -166,7 +167,12 @@ app.post("/api/login",async (req,res)=>{
                 role: user.role,
                 phone: user.phone || ''
             };
-            app.set("userCredentials",loggedInuser)
+            
+            app.set("loggedIn",true)
+            await User.findOneAndUpdate(
+                {email:loggedInuser.email},
+                {$set : {isLoggedIn:true}}
+            )
 
             console.log('User logged in:', loggedInuser.email);
 
@@ -189,11 +195,7 @@ app.post("/api/login",async (req,res)=>{
     }
 })
 
-//logout
-app.post("/api/logout",(req,res)=>{
-    app.set("userCredentials",null)
-})
-    
+
 app.use((req, res) => {
     res.status(404).json({ 
         error: 'Not Found',

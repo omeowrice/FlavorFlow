@@ -3,9 +3,11 @@ const router = express.Router()
 const UserInventory = require("../models/UserInventory")
 const Counter = require("../models/Counter")
 const validateInventoryItem = require("../middleware/inventory_middleware")
+const User = require("../models/User")
 
-const isLoggedIn = (req, res, next) => {
-    if (!req.app.get("userCredentials")) {
+const isLoggedIn = async (req, res, next) => {
+    const user = await User.findOne({isLoggedIn:true})
+    if (!user) {
         return res.status(401).json({
             error: "Unauthorized Error",
             message: "Please login first"
@@ -74,7 +76,8 @@ router.get("/",isLoggedIn,async (req,res)=>{
 
 router.post("/new", isLoggedIn, validateInventoryItem, async (req,res)=>{
     const { ingredientName, quantity, unit, category, purchaseDate, expirationDate, location, cost } = req.body
-    const currentUser = req.app.get("userCredentials").userId
+    const getLoggedInUser = await User.findOne({isLoggedIn:true})
+    const currentUser = getLoggedInUser.userId
 
     try{
         //inv id

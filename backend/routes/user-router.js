@@ -63,4 +63,28 @@ router.post("/register",async (req,res)=>{
 
 })
 
+
+//logout
+router.post("/logout",async (req,res)=>{
+    const updateLoginStatus = await User.findOne(
+        {isLoggedIn:true}
+    )
+    if(!updateLoginStatus){
+        res.status(400).json({
+            error:'Not Found',
+            message:"There is currently no users logged in!"
+        })
+    }
+    
+    const update = await User.findOneAndUpdate(
+        {email:updateLoginStatus.email},
+        {$set: {isLoggedIn:false}}, 
+        { returnDocument: 'after', upsert: false }
+    )
+    console.log("Logout Successful")
+    res.status(200).json({
+        message:"Logout Successfully!"
+    })
+})
+    
 module.exports = router
