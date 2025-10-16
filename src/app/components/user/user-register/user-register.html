@@ -69,10 +69,21 @@
                 <div class="row">
                     <div class="col-md-12 align-items-end text-end p-3">
                         <button class="btn btn-secondary" type="button" routerLink="/login-34898212">Back</button>
-                        <button (click)="addNewUser()" class="btn btn-primary">Submit</button>
+                        <button (click)="addNewUser(notificationModal)" class="btn btn-primary">Submit</button>
                     </div>
                 </div>
 
         </div>
     </div>
 
+<ng-template #notificationModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Success!</h4>
+  </div>
+  <div class="modal-body">
+    <p>User Registered Successfully!</p>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-success" (click)="modal.close('okay')">Okay</button>
+  </div>
+</ng-template>

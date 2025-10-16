@@ -3,6 +3,7 @@ import { Router, ActivatedRoute, RouterLink } from '@angular/router';
 import { Inventory } from '../../../models/inventory';
 import { InventoryDb } from '../../../services/inventory-db';
 import { FormsModule } from '@angular/forms';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-inventory-edit',
@@ -31,6 +32,8 @@ export class InventoryEdit {
   private service = inject(InventoryDb)
   private router = inject(Router)
   private currentRoute = inject(ActivatedRoute)
+    private modalService = inject(NgbModal)
+
 
   ngOnInit():void{
     this.currentRoute.params.subscribe(params => {
@@ -68,16 +71,28 @@ export class InventoryEdit {
     })
   }
 
-  updateItem():void{
+  updateItem(Modal:any):void{
     this.service.editInventory(this.inventoryId,this.editing)
     .subscribe({
       next:(response:any)=>{
-        alert("Item Updated Successfully")
-        this.router.navigate(['inventory-34898212'])
+        this.openNotificationDialog(Modal)
       },
       error:(error)=>{
         this.errorMessage = error.error.message
       }
     })
   }
+
+  openNotificationDialog(content:any){
+      const modalRef = this.modalService.open(content, {
+        ariaLabelledBy: 'modal-basic-title',
+        backdrop:'static',
+        keyboard:false
+      })
+
+      modalRef.result.then(
+        () => {
+        this.router.navigate(['inventory-34898212'])
+      })       
+    }
 }

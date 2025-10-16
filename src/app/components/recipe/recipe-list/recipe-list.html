@@ -168,7 +168,7 @@
 
                                     <td>
                                         @if (recipe.userId === currentUser.userId) {
-                                                <button class="btn btn-sm btn-danger w-100 mb-2" (click)="openConfirmationDialog(confirmationModal, recipe.recipeId)">Delete</button>
+                                                <button class="btn btn-sm btn-danger w-100 mb-2" (click)="openConfirmationDialog(confirmationModal, recipe.recipeId, notificationModal)">Delete</button>
                                                 <button class="btn btn-sm btn-warning w-100 mb-2" (click)="editRecipe(recipe.recipeId)">Edit</button>
                                         }
                                             <button (click)="viewRecipe(recipe.recipeId)" class="btn btn-sm bg-primary text-white w-100 mb-2">View</button>
@@ -198,6 +198,18 @@
   <div class="modal-footer">
     <button type="button" class="btn btn-danger" (click)="modal.close('yes')">Yes, Proceed</button>
     <button type="button" class="btn btn-secondary" (click)="modal.close('no')">Cancel</button>
+  </div>
+</ng-template>
+
+<ng-template #notificationModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Deletion Success!</h4>
+  </div>
+  <div class="modal-body">
+    <p>Recipe Deleted Successfully!</p>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-success" (click)="modal.close('okay')">Okay</button>
   </div>
 </ng-template>
 

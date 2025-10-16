@@ -1,6 +1,7 @@
 import { Component, inject, computed, Signal } from '@angular/core';
 import { UserDb } from '../../services/user-db';
 import { RouterLink, Router} from '@angular/router';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-header',
@@ -11,14 +12,29 @@ import { RouterLink, Router} from '@angular/router';
 export class Header {
   public service = inject(UserDb)
   private router = inject(Router)
+  private modalService = inject(NgbModal)
 
-  logout(){
+
+  logout(Modal:any){
       this.service.logout()
       this.service.nglogout()
-      alert("Logged Out Successfully")
-    this.router.navigate(["login-34898212"])
+      this.openNotificationDialog(Modal)
       
   }
+
+  openNotificationDialog(content:any){
+      const modalRef = this.modalService.open(content, {
+        ariaLabelledBy: 'modal-basic-title',
+        backdrop:'static',
+        keyboard:false
+      })
+
+      modalRef.result.then(
+        () => {
+        this.router.navigate(['login-34898212'])
+      })       
+    }
+
 
 
 }

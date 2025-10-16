@@ -4,6 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { RecipeDb } from '../../../services/recipe-db';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-recipe-new',
@@ -39,6 +40,8 @@ export class RecipeNew {
 
     private service = inject(RecipeDb)
     private router = inject(Router)
+      private modalService = inject(NgbModal)
+
 
     removeIngredientRow(row:number){
         this.ingredients.splice(row,1)
@@ -56,17 +59,30 @@ export class RecipeNew {
       this.recipe.ingredientName = this.ingredients.map(i => i.ingredientName)
     }
 
-    addRecipe(){
+    addRecipe(Modal:any){
         this.formatIngredients()
         this.service.createRecipe(this.recipe)
         .subscribe({
           next:(response:any) => {
-            alert(response.message)
-            this.router.navigate(["recipes-34898212"])
+            this.openNotificationDialog(Modal)
           },
           error: (error) => {
             this.errorMessage = error.error.message
           }
         })
     }
+
+    openNotificationDialog(content:any){
+      const modalRef = this.modalService.open(content, {
+        ariaLabelledBy: 'modal-basic-title',
+        backdrop:'static',
+        keyboard:false
+      })
+
+      modalRef.result.then(
+        () => {
+        this.router.navigate(['recipes-34898212'])
+      })       
+    }
+
 }

@@ -98,7 +98,7 @@
                                 <td>${{ item.cost }}</td>
                                 <td>{{ item.createdDate | date:"mediumDate" }}</td>
                                 <td>
-                                        <button (click)="openConfirmationDialog(confirmationModal, item.inventoryId)" class="btn btn-sm btn-danger w-100 mb-2">Delete</button>
+                                        <button (click)="openConfirmationDialog(confirmationModal, item.inventoryId, notificationModal)" class="btn btn-sm btn-danger w-100 mb-2">Delete</button>
                                         <button (click)="editItem(item.inventoryId)" class="btn btn-sm btn-warning w-100 mb-2">Edit</button>
                                 </td>
                             </tr>
@@ -124,5 +124,17 @@
   <div class="modal-footer">
     <button type="button" class="btn btn-danger" (click)="modal.close('yes')">Yes, Proceed</button>
     <button type="button" class="btn btn-secondary" (click)="modal.close('no')">Cancel</button>
+  </div>
+</ng-template>
+
+<ng-template #notificationModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Deletion Success!</h4>
+  </div>
+  <div class="modal-body">
+    <p>Item Deleted Successfully!</p>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-success" (click)="modal.close('okay')">Okay</button>
   </div>
 </ng-template>

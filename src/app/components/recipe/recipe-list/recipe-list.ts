@@ -46,7 +46,6 @@ export class RecipeList {
         },
         error: (error) => {
           console.log(error)
-          alert(error.message)
         }
       })
     }
@@ -81,20 +80,12 @@ export class RecipeList {
     this.loadRecipes()
   }
 
-  deleteRecipe(recipeId:string){
+  deleteRecipe(recipeId:string,notifModal:any){
         this.recipe_service.deleteRecipe(recipeId)
         .subscribe({
           next:(response: any) => {
-            alert(response.message)
-            this.recipe_service.getRecipes()
-            .subscribe({
-              next:(response:any)=>{
-                this.recipes = response
-              },
-              error:(error) => {
-                console.log(error)
-              }
-            })
+            this.openNotificationDialog(notifModal)
+            this.loadRecipes()
           },
           error: (error) => {
             console.log(error)
@@ -110,14 +101,15 @@ export class RecipeList {
       this.router.navigate(['recipes/view-34898212', recipeId])
     }
 
-    openConfirmationDialog(content: any, recipeId:string) {
+    openConfirmationDialog(content: any, recipeId:string, notifModal:any) {
     const modalRef = this.modalService.open(content, {
       ariaLabelledBy: 'modal-basic-title'
     });
 
     modalRef.result.then((result) => {
       if (result === 'yes') {
-        this.deleteRecipe(recipeId)
+        this.deleteRecipe(recipeId, notifModal)
+        this.loadRecipes()
       } else {
         return
       }
@@ -125,5 +117,18 @@ export class RecipeList {
       console.log('Delete Confirmation dismissed:', error);
     });
   }
+
+  openNotificationDialog(content:any){
+      const modalRef = this.modalService.open(content, {
+        ariaLabelledBy: 'modal-basic-title',
+        backdrop:'static',
+        keyboard:false
+      })
+
+      modalRef.result.then(
+        () => {
+        return
+      })       
+    }
 
 }

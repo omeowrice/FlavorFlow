@@ -3,6 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import { Inventory } from '../../../models/inventory';
 import { FormsModule } from '@angular/forms';
 import { InventoryDb } from '../../../services/inventory-db';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-inventory-new',
@@ -29,13 +30,14 @@ export class InventoryNew {
 
   private service = inject(InventoryDb)
   private router = inject(Router)
+    private modalService = inject(NgbModal)
 
-  addItem(){
+
+  addItem(Modal:any){
     this.service.createInventory(this.newItem)
     .subscribe({
       next:(response:any)=>{
-        alert(response.message)
-        this.router.navigate(['inventory-34898212'])
+        this.openNotificationDialog(Modal)
       },
       error: (error) => {
         console.log(error)
@@ -44,6 +46,18 @@ export class InventoryNew {
     })
   }
 
+  openNotificationDialog(content:any){
+      const modalRef = this.modalService.open(content, {
+        ariaLabelledBy: 'modal-basic-title',
+        backdrop:'static',
+        keyboard:false
+      })
+
+      modalRef.result.then(
+        () => {
+        this.router.navigate(['inventory-34898212'])
+      })       
+    }
 
 
 }

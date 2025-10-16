@@ -40,9 +40,22 @@
                 }
                 <div class="row">
                     <div class="col-md-12 align-items-center text-center p-3">
-                        <button (click)="clickLoginButton()" class="btn btn-primary w-75">Login</button>
+                        <button (click)="clickLoginButton(notificationModal)" class="btn btn-primary w-75">Login</button>
                     </div>
                 </div>
 
     </div>
+
+    <ng-template #notificationModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Login Success!</h4>
+  </div>
+  <div class="modal-body">
+    <p>Welcome, {{db.userInfo.role}} {{db.userInfo.fullname}}!</p>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-success" (click)="modal.close('okay')">Okay</button>
+  </div>
+</ng-template>
+
 

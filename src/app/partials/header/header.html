@@ -11,24 +11,14 @@
         <ul class="navbar-nav me-auto d-flex flex-row mr-auto">
         @if (service.isLoggedIn()){
             <li class="nav-item px-2">
-                <a class="nav-link" routerLink="/inventory/dashboard-34898212" >Inventory Dasboard</a>
-            </li>
-            <li class="nav-item px-2">
                 <a class="nav-link" routerLink="/inventory-34898212">Inventory</a>
             </li>
 
-            @if (service.role === "admin"){
-                <li class="nav-item px-2">  
-                    <a class="nav-link" routerLink="/dashboard-34898212">Dashboard</a>
-                </li>
-            }
             @if (service.role === "chef"){
                 <li class="nav-item px-2">
                     <a class="nav-link" routerLink="/recipes-34898212">All Recipes</a>
                 </li>
-                <li class="nav-item px-2">
-                    <a routerLink="/recipes/cook-now-34898212" class="nav-link">Cook Now</a>
-                </li>
+
             } 
         }
         </ul>
@@ -39,10 +29,22 @@
                     {{service.userInfo.fullname}}
                 </span>
             
-                <button class="btn btn-outline-primary btn-sm" (click) = "logout()">Log Out</button>     
+                <button class="btn btn-outline-primary btn-sm" (click) = "logout(notificationModal)">Log Out</button>     
             } @else {
                 <a routerLink="/register-34898212" class="me-2"><button class="btn btn-outline-primary btn-sm" type="button">Register</button></a>
                 <a routerLink="/login-34898212" class="me-2"><button class="btn btn-outline-primary btn-sm" type="button">Login</button></a>
             }
         </div>
     </nav>
+
+<ng-template #notificationModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Log Out Success!</h4>
+  </div>
+  <div class="modal-body">
+    <p>See You Again!</p>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-danger" (click)="modal.close('okay')">Okay</button>
+  </div>
+</ng-template>

@@ -3,6 +3,7 @@ import { UserDb } from '../../../services/user-db';
 import { Router, RouterLink } from '@angular/router';
 import { User } from '../../../models/user';
 import { FormsModule } from '@angular/forms';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-user-register',
@@ -13,8 +14,9 @@ import { FormsModule } from '@angular/forms';
 export class UserRegister {
     roles:string[] = ["admin","chef","manager"]
 
-    private db = inject(UserDb)
+    public db = inject(UserDb)
     private router = inject(Router)
+    private modalService = inject(NgbModal)
     public errorMessage:string = ''
 
     public newUser:User = {
@@ -25,19 +27,32 @@ export class UserRegister {
       phone: '+61 ',
     }
 
-    public addNewUser():void {
+    public addNewUser(Modal:any):void {
         this.db.register(this.newUser)
         .subscribe({
           next: (response) => {
             console.log(response)
-            alert("User Added Successfully")
-            this.router.navigate(["login-34898212"])
+            this.openNotificationDialog(Modal)
           },
           error: (error)=>{
             this.errorMessage = error.error.message
           }
         })
     }
+
+    openNotificationDialog(content:any){
+      const modalRef = this.modalService.open(content, {
+        ariaLabelledBy: 'modal-basic-title',
+        backdrop:'static',
+        keyboard:false
+      })
+
+      modalRef.result.then(
+        () => {
+        this.router.navigate(['login-34898212'])
+      })       
+    }
+
 
 
 

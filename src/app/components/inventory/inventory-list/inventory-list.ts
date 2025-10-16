@@ -70,11 +70,11 @@ export class InventoryList {
 
     }
 
-    deleteItem(inventoryId:string){
+    deleteItem(inventoryId:string, Modal:any){
       this.service.deleteInventory(inventoryId)
       .subscribe({
         next:(response:any) => {
-          alert(response.message)
+          this.openNotificationDialog(Modal)
           this.loadInventory()
         },
         error:(error)=>{
@@ -87,14 +87,14 @@ export class InventoryList {
       this.router.navigate(['inventory/edit-34898212',id])
     }
 
-    openConfirmationDialog(content: any, inventoryId:string) {
+    openConfirmationDialog(content: any, inventoryId:string, notifModal:any) {
     const modalRef = this.modalService.open(content, {
       ariaLabelledBy: 'modal-basic-title'
     });
 
     modalRef.result.then((result) => {
       if (result === 'yes') {
-        this.deleteItem(inventoryId)
+        this.deleteItem(inventoryId, notifModal)
         this.loadInventory()
       } else {
         return
@@ -103,6 +103,19 @@ export class InventoryList {
       console.log('Delete Confirmation dismissed:', error);
     });
   }
+
+  openNotificationDialog(content:any){
+      const modalRef = this.modalService.open(content, {
+        ariaLabelledBy: 'modal-basic-title',
+        backdrop:'static',
+        keyboard:false
+      })
+
+      modalRef.result.then(
+        () => { 
+          return
+      })       
+    }
 
 
 }

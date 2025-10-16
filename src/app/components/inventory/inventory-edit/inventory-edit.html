@@ -147,8 +147,21 @@
                 <div class="row">
                     <div class="col-md-12 align-items-end text-end p-3">
                         <a routerLink="/inventory-34898212"><button class="btn btn-secondary" type="button">Back</button></a>
-                        <button type="submit" class="btn btn-primary" (click)="updateItem()">Save Item</button>
+                        <button type="submit" class="btn btn-primary" (click)="updateItem(notificationModal)">Save Item</button>
                     </div>
                 </div>
         </div>
     </div>
+
+
+<ng-template #notificationModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Operation Success!</h4>
+  </div>
+  <div class="modal-body">
+    <p>Item Updated Successfully!</p>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-success" (click)="modal.close('okay')">Okay</button>
+  </div>
+</ng-template>

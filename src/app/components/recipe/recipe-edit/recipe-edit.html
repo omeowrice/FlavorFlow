@@ -115,9 +115,19 @@
 
                 <div id="btns container" class="align-items-end text-end p-3">
                     <a routerLink="/recipes-34898212"><button class="btn btn-secondary" type="button">Back</button></a>
-                    <button type="submit" class="btn-primary btn" (click)="updateRecipe()">Save</button>
+                    <button type="submit" class="btn-primary btn" (click)="updateRecipe(notificationModal)">Save</button>
                 </div>
         </div>
     </div>
 
-           
+ <ng-template #notificationModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Update Success!</h4>
+  </div>
+  <div class="modal-body">
+    <p>Recipe Updated Successfully!</p>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-success" (click)="modal.close('okay')">Okay</button>
+  </div>
+</ng-template>          

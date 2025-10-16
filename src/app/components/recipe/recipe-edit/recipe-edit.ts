@@ -4,6 +4,7 @@ import { Recipe } from '../../../models/recipe';
 import { RecipeDb } from '../../../services/recipe-db';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-recipe-edit',
@@ -23,6 +24,8 @@ export class RecipeEdit {
   private service = inject(RecipeDb)
   private router = inject(Router)
   private currentRoute = inject(ActivatedRoute)
+    private modalService = inject(NgbModal)
+
 
   public editing:Recipe = {
         title:'',
@@ -90,15 +93,13 @@ loadRecipe(recipeId:string){
 }
 
 
-updateRecipe():void {
+updateRecipe(Modal:any):void {
   this.formatIngredients()
   console.log(this.editing)
   this.service.editRecipe(this.originalRecipe.recipeId,this.editing)
   .subscribe({
     next:(response)=>{
-      console.log(response)
-      alert("Recipe Updated Successfully!")
-      this.router.navigate(['recipes-34898212'])
+      this.openNotificationDialog(Modal)
     },
     error:(error)=>{
       this.errorMessage = error.error.message
@@ -122,5 +123,16 @@ newIngredientRow(){
   this.disableRemoveIngredient = this.ingredients.length === 1 ? true : false
 }
 
+openNotificationDialog(content:any){
+      const modalRef = this.modalService.open(content, {
+        ariaLabelledBy: 'modal-basic-title',
+        backdrop:'static',
+        keyboard:false
+      })
 
+      modalRef.result.then(
+        () => {
+        this.router.navigate(['recipes-34898212'])
+      })       
+    }
 }
