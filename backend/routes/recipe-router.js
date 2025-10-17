@@ -59,8 +59,24 @@ router.get("/:id", isChef, async(req,res)=>{
 
 //translate
 router.post("/translate", isChef, async (req,res)=>{
+    try{
     const { text , targetLanguageCode } = req.body
     let translated;
+    
+    //validate input
+     if (!text || typeof text !== "string" || !text.trim()) {
+      return res.status(400).json({
+        error: "Validation Error",
+        message: "Text to translate cannot be empty.",
+      });
+    }
+
+    if (!targetLanguageCode || typeof targetLanguageCode !== "string") {
+      return res.status(400).json({
+        error: "Validation Error",
+        message: "Target language code is required.",
+      });
+    }
 
     // Construct request
     const request = {
@@ -79,16 +95,31 @@ router.post("/translate", isChef, async (req,res)=>{
     }
 
     return res.json(translated)
-
+    }catch(error){
+        console.error("Translation API Error: ", error)
+        return res.status(500).json({
+            error:"Server Error",
+            message:"An unexpected error occured while translating. Please try again later."
+        })
+    }
 })
 
 router.post("/nutrition-analysis", isChef,  async (req,res)=>{
+    
     const { 
         title, 
         mealType, 
         ingredients ,
         instructions 
     } = req.body;
+    
+    if (!title || !mealType || !ingredients || !instructions) {
+      return res.status(400).json({
+        error: "Validation Error",
+        message:
+          "Title, meal type, ingredients, and instructions are required for analysis.",
+      });
+    }
     const inputAiquery = `You are a nutrition and health expert. Analyze the overall healthiness of the following recipe and provide constructive improvement suggestions.
 
     Recipe Details:
@@ -116,7 +147,18 @@ router.post("/nutrition-analysis", isChef,  async (req,res)=>{
         const result = response.text
         return res.status(200).json(result)
     }catch(error){
-        console.log(error)
+        console.log("Nutrition Analysis Error: ", error)
+        if(error.name === "FetchError"){
+            return res.status(503).json({
+                error:"Service Unavailable",
+                message:"Unable to reach AI service. Please check your connection."
+            })
+        }
+
+        return res.status(500).json({
+            error:"Server Error",
+            message:"An unexpected error occured while analyzing nutrition information. Please try again"
+        })
     }
     
 })
@@ -332,8 +374,8 @@ router.put("/edit/:recipeId", isChef, validateRecipe, async (req,res) => {
     const id = req.params.recipeId
     const { title, mealType, cuisineType, prepTime, difficulty, servings, quantity, unit, ingredientName, instructions } = req.body
     try {
-        let findRecipe = await Recipe.findOne({recipeId:id})
-        if (!findRecipe){
+        let recipe = await Recipe.findOne({recipeId:id})
+        if (!recipe){
             return res.status(404).json({
                 error:"Not Found",
                 message:"Recipe not found"
@@ -341,7 +383,7 @@ router.put("/edit/:recipeId", isChef, validateRecipe, async (req,res) => {
         }
 
         const user = await User.findOne({isLoggedIn:true})
-        if(findRecipe.userId !== user.userId ){
+        if(recipe.userId !== user.userId ){
             return res.status(403).json({
                 error:"Forbidden",
                 message:"You do not have permission to edit this recipe"
@@ -362,31 +404,22 @@ router.put("/edit/:recipeId", isChef, validateRecipe, async (req,res) => {
         .map(i => i.trim())
         .filter(i => i.length >0)
 
-        const updated = await Recipe.findOneAndUpdate ( 
-            {recipeId:id}, 
-            {$set:
-                {
-                    title:title,
-                    ingredients:final_ingredients,
-                    instructions:arr_instructions,
-                    mealType:mealType,
-                    cuisineType:cuisineType,
-                    prepTime:parseInt(prepTime),
-                    difficulty:difficulty,
-                    servings:parseInt(servings)
-                }
-            },
-            {
-                new:true,       
-                runValidators:true  
-            }
-        )
-        if(updated){
-            console.log("Recipe Updated")
-            res.status(200).json({
-                message:"Recipe updated successfully"
-            })
-        }
+        recipe.title = title;
+        recipe.ingredients = final_ingredients;
+        recipe.instructions = arr_instructions;
+        recipe.mealType = mealType;
+        recipe.cuisineType = cuisineType;
+        recipe.prepTime = parseInt(prepTime);
+        recipe.difficulty = difficulty;
+        recipe.servings = parseInt(servings);
+        
+        await recipe.save()
+        
+        console.log("Recipe Updated")
+        res.status(200).json({
+            message:"Recipe updated successfully"
+        })
+        
 
     } catch(error){
         console.log(error)

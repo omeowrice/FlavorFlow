@@ -4,7 +4,7 @@ const User = require("../models/User")
 const Counter = require("../models/Counter")
 
 
-router.post("/register",async (req,res)=>{
+router.post("/register-34898212",async (req,res)=>{
     const { fullname, email, password, phone, role } = req.body
     try{
         let newUid;
@@ -64,27 +64,5 @@ router.post("/register",async (req,res)=>{
 })
 
 
-//logout
-router.post("/logout",async (req,res)=>{
-    const updateLoginStatus = await User.findOne(
-        {isLoggedIn:true}
-    )
-    if(!updateLoginStatus){
-        res.status(400).json({
-            error:'Not Found',
-            message:"There is currently no users logged in!"
-        })
-    }
-    
-    const update = await User.findOneAndUpdate(
-        {email:updateLoginStatus.email},
-        {$set: {isLoggedIn:false}}, 
-        { returnDocument: 'after', upsert: false }
-    )
-    console.log("Logout Successful")
-    res.status(200).json({
-        message:"Logout Successfully!"
-    })
-})
-    
+
 module.exports = router

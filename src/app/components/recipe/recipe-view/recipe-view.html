@@ -92,12 +92,21 @@
                         <div class="spinner-wrapper">
                         <div class="loader"></div>
                         <p class="text-secondary mt-2">Loading...</p>
+                        <p class="text-secondary mt-2" small>This may take up to 10-15 seconds</p>
+                        <p></p>
                         </div>
-                    } @else {
+                    } 
+                    @if(nutritionErrorMessage !== ""){
+                    <div class="row rounded my-2 p-3 bg-danger bg-opacity-25 text-danger " style="white-space: pre-line;">
+                        <div class="col-md-12">
+                            {{nutritionErrorMessage}}
+                        </div>
+                    </div>
+                    }
                         <div class = " rounded small p-3 text-start">
                             <pre><p class="white-space:pre-wrap">{{nutritionalInfo}}</p></pre>
                         </div>
-                    }
+                    
                     </div>
                 </section>
 
@@ -119,11 +128,19 @@
                         <div class="loader"></div>
                         <p class="text-secondary mt-2">Loading...</p>
                         </div>
-                    } @else {
+                    } 
+
+                    @if(translationErrorMessage !== ""){
+                    <div class="row rounded my-2 p-3 bg-danger bg-opacity-25 text-danger " style="white-space: pre-line;">
+                        <div class="col-md-12">
+                            {{translationErrorMessage}}
+                        </div>
+                    </div>
+                    }
                         <div class = " rounded p-3 text-start">
                             <pre><p class="white-space:pre-wrap">{{translated}}</p></pre>
                         </div>
-                    }
+                    
                     </div>
                 </section>
 
@@ -132,6 +149,13 @@
                 <p class="text-secondary">
                     Let your device read recipes aloud while you cook.
                 </p>
+                @if(audioErrorMessage !== ""){
+                    <div class="row rounded my-2 p-3 bg-danger bg-opacity-25 text-danger " style="white-space: pre-line;">
+                        <div class="col-md-12">
+                            {{audioErrorMessage}}
+                        </div>
+                    </div>
+                }
 
                 <div class="d-flex justify-content-center align-items-center gap-2 flex-wrap">
                     <button
@@ -152,7 +176,6 @@
                     <button
                     class="btn btn-outline-danger btn-sm"
                     (click)="stopAudio()"
-                    [disabled]="!audioPlaying"
                     >
                     <i class="fa-solid fa-stop"></i>
                     </button>

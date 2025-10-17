@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaderResponse, HttpHeaders, HttpParams } from '@angular/common/http';
 
-const url = "/api/recipes"
+const url = "/api/recipes/34898212"
 
 const httpOptions = {
   headers: new HttpHeaders({ 'Content-Type': 'application/json' })

@@ -61,23 +61,23 @@ export class UserDb {
      }
 
     getHomepage(){
-        return this.http.get(url + "/home");
+        return this.http.get(url + "/home-34898212");
     }
 
     login(user: any) {
-        return this.http.post(url + "/login", user, httpOptions);
+        return this.http.post(url + "/login-34898212", user, httpOptions);
     }
 
     register(user: any) {
-        return this.http.post(url + "/user/register", user,httpOptions);
+        return this.http.post(url + "/user/register-34898212", user,httpOptions);
     }
 
     logout() {
-        return this.http.post(url + "/user/logout",httpOptions);
+         return this.http.post(url + "/logout-34898212",httpOptions);
     }
 
     getCurrentUser(){
-        return this.http.get(url + "/user")
+        return this.http.get(url + "/user-34898212")
     }
 
 

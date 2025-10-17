@@ -39,7 +39,7 @@ export const routes: Routes = [
         ]
     
     },
-    { path: "", redirectTo:'/login-34898212', pathMatch:'full'},
+    { path: "", redirectTo:'/home-34898212', pathMatch:'full'},
     { path:"**", component:NotFound}
 
     

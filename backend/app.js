@@ -17,8 +17,8 @@ const userRouter = require('./routes/user-router')
 
 
 /*      ADDED API TO THE ROUTES          */
-app.use("/api/inventory",inventoryRouter)
-app.use("/api/recipes",recipeRouter)
+app.use("/api/inventory/34898212",inventoryRouter)
+app.use("/api/recipes/34898212",recipeRouter)
 app.use("/api/user",userRouter)
 /*                                         */
 
@@ -32,9 +32,6 @@ const io = new Server(server, {})
 //Text to Speech Configurations
 const textToSpeech = require("@google-cloud/text-to-speech")
 const t2sClient = new textToSpeech.TextToSpeechClient()
-
-
-app.set("loggedIn",false)
 
 //start server
 async function startServer(){
@@ -72,7 +69,7 @@ io.on("connection", socket => {
 
         t2sClient.synthesizeSpeech(request, (err,res)=>{
         if(err){
-            console.error("ERROR: ", err)
+            console.error("Audio generation Error: ", err)
             socket.emit('audioFile', {error:true})
             return
         }
@@ -86,7 +83,7 @@ io.on("connection", socket => {
 })
 
 //get currently logged in user
-app.get('/api/user', async (req, res) => {
+app.get('/api/user-34898212', async (req, res) => {
     const user = await User.findOne({isLoggedIn:true})
     if (!user) {
         return res.status(401).json({
@@ -105,7 +102,7 @@ app.get('/api/user', async (req, res) => {
 });
 
 //logged in homepage stats
-app.get('/api/home', async(req, res) => {
+app.get('/api/home-34898212', async(req, res) => {
     try{
         const user = await User.findOne({isLoggedIn:true})
         if(!user){
@@ -140,7 +137,7 @@ app.get('/api/home', async(req, res) => {
 })
 
 //login
-app.post("/api/login",async (req,res)=>{
+app.post("/api/login-34898212",async (req,res)=>{
     const { email , password }= req.body
     try{
         if(!email || !password){
@@ -168,7 +165,6 @@ app.post("/api/login",async (req,res)=>{
                 phone: user.phone || ''
             };
             
-            app.set("loggedIn",true)
             await User.findOneAndUpdate(
                 {email:loggedInuser.email},
                 {$set : {isLoggedIn:true}}
@@ -195,7 +191,30 @@ app.post("/api/login",async (req,res)=>{
     }
 })
 
-
+//logout
+app.post("/api/logout-34898212",async (req,res)=>{
+    const updateLoginStatus = await User.findOne(
+        {isLoggedIn:true}
+    )
+    if(!updateLoginStatus){
+        res.status(400).json({
+            error:'Not Found',
+            message:"There is currently no users logged in!"
+        })
+    }
+    
+    await User.findOneAndUpdate(
+        {email:updateLoginStatus.email},
+        {$set: {isLoggedIn:false}}, 
+        { returnDocument: 'after', upsert: false }
+    )
+    
+    console.log("Logout Successful")
+    res.status(200).json({
+        message:"Logout Successfully!"
+    })
+})
+    
 app.use((req, res) => {
     res.status(404).json({ 
         error: 'Not Found',

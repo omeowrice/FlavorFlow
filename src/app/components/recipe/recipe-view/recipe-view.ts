@@ -14,7 +14,7 @@ import { io , Socket } from 'socket.io-client'
 export class RecipeView {
     audioErrorMessage = ""
     nutritionErrorMessage =''
-    TranslationErrorMessage =''
+    translationErrorMessage =''
      recipeId:string|null = null
      isLoading = false
      nutritionalInfo = ""
@@ -24,7 +24,6 @@ export class RecipeView {
 
      private audio:any|null = null
      public volume = 1;
-     audioLoadingError = ''
      audioPlaying = false
 
     private socket:Socket;
@@ -66,6 +65,18 @@ export class RecipeView {
       this.listen2Events()
     }
 
+    ngOnDestroy(){
+      if(this.socket){
+        this.socket.disconnect()
+      }
+
+      if(this.audio){
+        this.audio.pause()
+        this.audio.src = ""
+        this.audio.load()
+      }
+    }
+
     listen2Events(){
       //socket connection
       this.socket.on('connect', () =>{
@@ -81,17 +92,25 @@ export class RecipeView {
 
       this.socket.on('audioFile',(data:any)=>{
         if(data.error){
-          this.audioLoadingError = data.error
+          this.audioErrorMessage = "Error Generating Audio"
           return
-        } else {
+        } 
+        try {
           const blob = new Blob([data.audio], {type:'audio/mpeg'})
           const audioURL = URL.createObjectURL(blob)
           this.audio = new Audio(audioURL)
           this.audio.volume = this.volume
           
           this.playAudio()
-
+        }catch(error){
+          console.log("Client side audio handling error: ", error)
+          this.audioErrorMessage = "Something went wrong playing the audio"
         }
+      })
+
+      this.socket.on('connect-error',(error:any)=>{
+        console.log("Socket Connection Error: ", error)
+        this.audioErrorMessage = "Failed to connect to the audio server"
       })
     }
 
@@ -202,7 +221,9 @@ export class RecipeView {
           this.isLoading = false
         },
         error: (error) =>{
-          console.log(error)
+          this.isLoading = false
+          console.log("Nutrition analysis error: ",error)
+          this.nutritionErrorMessage = error.error?.message || 'Unable to analyze nutrition at the moment. Please try again later.'
         }
       })
     }
@@ -234,7 +255,9 @@ export class RecipeView {
             this.translationLoading = false
           },
           error:(error)=>{
+            this.translationLoading = false
             console.log(error)
+            this.translationErrorMessage = error.error?.message || "Failed to translate recipe. Please try again later."
           }
         })
     }

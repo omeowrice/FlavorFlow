@@ -1,4 +1,4 @@
-<nav class="navbar navbar-dark bg-dark w-100 p-3 mb-5 position-absolute d-flex" style="top:0; left:0; right:0; padding-left: 30px;">
+<nav class="navbar navbar-dark bg-dark p-3 d-flex nav-header" >
         @if(service.isLoggedIn()){
             <a class="navbar-brand" routerLink="/home-34898212">
                 <img src="logo.png" width="60" height="60" alt="logo">
@@ -45,6 +45,6 @@
     <p>See You Again!</p>
   </div>
   <div class="modal-footer">
-    <button type="button" class="btn btn-danger" (click)="modal.close('okay')">Okay</button>
+    <button type="button" class="btn btn-success" (click)="modal.close('okay')">Okay</button>
   </div>
 </ng-template>
