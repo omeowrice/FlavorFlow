@@ -193,26 +193,53 @@ app.post("/api/login-34898212",async (req,res)=>{
 
 //logout
 app.post("/api/logout-34898212",async (req,res)=>{
-    const updateLoginStatus = await User.findOne(
-        {isLoggedIn:true}
-    )
-    if(!updateLoginStatus){
-        res.status(400).json({
-            error:'Not Found',
-            message:"There is currently no users logged in!"
+    const user = req.body
+
+    try {
+        if(!user){
+            return res.status(400).json({
+            error: "Bad Request",
+            message: "There is no user currently logged in."
+        });
+        }
+
+        const findUserinDB = await User.findOne(
+            { email:user.email}
+        )
+        if(!findUserinDB){
+            res.status(404).json({
+                error:'Not Found',
+                message:"This user does not exist!"
+            })
+        }
+
+        if(findUserinDB.isLoggedIn){
+            await User.findOneAndUpdate(
+                {email:findUserinDB.email},
+                {$set: {isLoggedIn:false}}
+            )
+            
+            console.log("Logout Successful")
+            res.status(200).json({
+                message:"Logout Successfully!"
+            })
+        } else{
+            console.log("Logout Error: User is not logged in")
+            res.status(400).json({
+                error:"conflict",
+                message:"user is already logged out."
+            })
+        }
+    
+    }catch(error){
+        console.log("Logout Failed: ", error)
+        return res.status(500).json({
+            error:"Internal Server Error",
+            message:"Something went wrong"
         })
     }
     
-    await User.findOneAndUpdate(
-        {email:updateLoginStatus.email},
-        {$set: {isLoggedIn:false}}, 
-        { returnDocument: 'after', upsert: false }
-    )
-    
-    console.log("Logout Successful")
-    res.status(200).json({
-        message:"Logout Successfully!"
-    })
+   
 })
     
 app.use((req, res) => {
