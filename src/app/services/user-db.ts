@@ -1,8 +1,8 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { computed, Injectable, signal } from '@angular/core';
 
 
-const url = "/api"
+const url = `/api`
 
 const httpOptions = {
   headers: new HttpHeaders({ 'Content-Type': 'application/json' })
@@ -12,9 +12,10 @@ const httpOptions = {
   providedIn: 'root'
 })
 export class UserDb {
-    private isLoggedin = false;
-    private user:any|null = null;
-    private _role:string|null = null;
+    private _isLoggedin = signal<boolean>(false);
+    private _user = signal<any|null>(null);
+    private _role =  computed(() => this._user()?.role ?? "");
+    private _id = signal<string>("")
 
     constructor(private http: HttpClient) {
         this.restoreLogin()
@@ -32,8 +33,9 @@ export class UserDb {
         })
     }
 
-    isLoggedIn():boolean{
-      return this.isLoggedin
+    //GETTERS
+    get isLoggedIn(){
+      return this._isLoggedin
     }
 
     get role(){
@@ -41,43 +43,48 @@ export class UserDb {
     }
 
     get userInfo(){
-        return this.user
+        return this._user
      }
 
+     get id(){
+      return this._id
+     }
+
+
      loginAs(user:any){
-        this.user = user
-        this.isLoggedin = true
-        this._role = user.role
+        this._user.set(user)
+        this._id.set(user.userId)
+        this._isLoggedin.set(true)
      }
      
      nglogout(){
-        this.isLoggedin = false
-        this._role = null
-        this.user = null
+        this._isLoggedin.set(false)
+        this._user.set(null)
+        this._id.set("")
      }
      
      hasAnyRole(roles:string[]){
-        return this._role !== null && roles.includes(this._role)
+        return this._role !== null && roles.includes(this._role())
      }
 
     getHomepage(){
-        return this.http.get(url + "/home-34898212");
+        return this.http.get(url + `/home-34898212?id=${this._id()}`);
     }
 
     login(user: any) {
-        return this.http.post(url + "/login-34898212", user, httpOptions);
+        return this.http.post(url + `/login-34898212?id=${this._id()}`, user, httpOptions);
     }
 
     register(user: any) {
-        return this.http.post(url + "/user/register-34898212", user,httpOptions);
+        return this.http.post(url + `/user/register-34898212`, user,httpOptions);
     }
 
     logout() {
-         return this.http.post(url + "/logout-34898212", this.userInfo,httpOptions);
+         return this.http.post(url + `/logout-34898212?id=${this._id()}`,httpOptions);
     }
 
     getCurrentUser(){
-        return this.http.get(url + "/user-34898212")
+        return this.http.get(url + `/user-34898212`)
     }
 
 

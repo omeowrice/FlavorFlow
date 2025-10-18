@@ -9,20 +9,20 @@ export const allPagesGuard: CanActivateFn = async (route, state) => {
 
   const requiredRole:string[] = ["admin","manager","chef"]
 
-  try {
-    if (!auth.isLoggedIn()) {
-      const user = await firstValueFrom(auth.getCurrentUser());
-      auth.loginAs(user);
-    }
-  } catch {
-    // session doesn't exist on backend
-    return router.createUrlTree(['/access-denied-34898212'])
+  
+  if(!auth.isLoggedIn()){
+      return router.createUrlTree(['/access-denied-34898212'])
+  }
+  if(!auth.hasAnyRole(requiredRole)){
+        return router.createUrlTree(['/access-denied-34898212']);
+  }
+  
+  if(state.root.queryParams['id']){
+    return true
+  } else {
+    return router.createUrlTree([state.url.split('?')[0]], {
+      queryParams: { ...state.root.queryParams, id: auth.id() }
+    });
   }
 
-  // user now restored or was already logged in
-  if (!auth.hasAnyRole(requiredRole)) {
-    return router.createUrlTree(['/access-denied-34898212']);
-  }
-
-  return true;
 };

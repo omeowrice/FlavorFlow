@@ -38,11 +38,6 @@ async function startServer(){
     try{
         await connect()
 
-        await User.updateMany(
-            { isLoggedIn: true },
-            { $set: { isLoggedIn: false } }
-        )
-
         server.listen(8080,()=>{
             console.log("Server is running")
         })
@@ -84,15 +79,18 @@ io.on("connection", socket => {
 
 //get currently logged in user
 app.get('/api/user-34898212', async (req, res) => {
+    console.log("/api/user")
     try{
+        //query param present, but is not logged in
         const user = await User.findOne({isLoggedIn:true})
         if (!user) {
-            return res.status(401).json({
-                error: 'Unauthorized Error',
-                message: 'Please Login First'
+            return res.status(404).json({
+                error: 'Not Found Error',
+                message: 'No User Logged In Yet'
             });
         }
 
+        console.log("found user", user)
         return res.status(200).json({
             userId: user.userId,
             fullname: user.fullname,
@@ -109,14 +107,26 @@ app.get('/api/user-34898212', async (req, res) => {
 
 //logged in homepage stats
 app.get('/api/home-34898212', async(req, res) => {
+    //no one logged in ; return unauthorized
+    const queryId = req.query.id
+    if(!queryId){
+        return res.status(401).json({
+                error: 'Unauthorized Error',
+                message: 'Please Login First'
+            });
+    }
+
     try{
-        const user = await User.findOne({isLoggedIn:true})
-        if(!user){
+
+        //query param present, but is not logged in
+        const user = await User.findOne({isLoggedIn:true, userId : queryId})
+        if (!user) {
             return res.status(401).json({
-                error:"Unauthorized Error",
-                message: "Please login first"
-            })
+                error: 'Unauthorized Error',
+                message: 'Please Login First'
+            });
         }
+
         const role = user.role
 
         const allrecipes = await Recipe.countDocuments()
@@ -145,7 +155,21 @@ app.get('/api/home-34898212', async(req, res) => {
 //login
 app.post("/api/login-34898212",async (req,res)=>{
     const { email , password }= req.body
+    const queryId = req.query.id
+
     try{
+        if(queryId){
+            //query param present, and is logged in
+            const user = await User.findOne({isLoggedIn:true, userId : queryId})
+            if (user) {
+                //return status code to be directed to homepage
+                return res.status(409).json({
+                    error: 'Already Logged In',
+                    message: 'You are already logged in. Please log out first if you want to login as a different user.'
+                });
+            }
+        }
+    
         if(!email || !password){
             return res.status(400).json({ 
                 error: 'Validation Error',
@@ -199,44 +223,37 @@ app.post("/api/login-34898212",async (req,res)=>{
 
 //logout
 app.post("/api/logout-34898212",async (req,res)=>{
-    const user = req.body
+    const queryId = req.query.id
+    console.log("queryId passed into api.logout",queryId)
+
+    //there is no user logged in
+    if(!queryId){
+        return res.status(401).json({
+            error: 'Unauthorized Error',
+            message: 'You cannot logout without logging in. '
+        });
+    }
 
     try {
+        const user = await User.findOne({isLoggedIn:true, userId : queryId})
         if(!user){
-            return res.status(400).json({
-            error: "Bad Request",
-            message: "There is no user currently logged in."
-        });
-        }
-
-        const findUserinDB = await User.findOne(
-            { email:user.email}
-        )
-        if(!findUserinDB){
-            res.status(404).json({
-                error:'Not Found',
-                message:"This user does not exist!"
-            })
-        }
-
-        if(findUserinDB.isLoggedIn){
-            await User.findOneAndUpdate(
-                {email:findUserinDB.email},
+            return res.status(401).json({
+                error: "Unauthorized Error",
+                message: "There is no user currently logged in"
+            });
+        } else {
+             await User.findOneAndUpdate(
+                {userId:queryId},
                 {$set: {isLoggedIn:false}}
             )
+
             
             console.log("Logout Successful")
             res.status(200).json({
                 message:"Logout Successfully!"
             })
-        } else{
-            console.log("Logout Error: User is not logged in")
-            res.status(400).json({
-                error:"conflict",
-                message:"user is already logged out."
-            })
         }
-    
+
     }catch(error){
         console.log("Logout Failed: ", error)
         return res.status(500).json({
@@ -244,8 +261,6 @@ app.post("/api/logout-34898212",async (req,res)=>{
             message:"Something went wrong"
         })
     }
-    
-   
 })
     
 app.use((req, res) => {

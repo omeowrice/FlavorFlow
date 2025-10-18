@@ -37,7 +37,7 @@ export class Header {
 
       modalRef.result.then(
         () => {
-        this.router.navigate(['login-34898212'])
+        this.router.navigate(['login-34898212'],{queryParams:{id:this.service.id()}})
       })       
     }
 

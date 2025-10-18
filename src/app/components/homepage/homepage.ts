@@ -15,7 +15,7 @@ export class Homepage {
     totalUsers:number|null = null
 
     public auth = inject(UserDb)
-    currentUser = this.auth.userInfo
+    currentUser = this.auth.userInfo()
     private refresh!:Subscription;
 
     ngOnInit(){

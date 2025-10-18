@@ -54,7 +54,7 @@
                                 
                             </div>
                         </div>
-                        @if (auth.role === "chef"){
+                        @if (auth.role() === "chef"){
                             <div class="col-md-4">
                             <div class="border border-primary rounded-4 p-3">
                                 <div class="fw-bold p-2">Recipe Actions</div>

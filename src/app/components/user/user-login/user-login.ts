@@ -39,7 +39,9 @@ export class UserLogin {
             this.errorMessage = error.error.message ;
           } else if (error.status === 404) {
             this.errorMessage = error.error.message;
-          } else {
+          } else if(error.status === 409){
+            this.router.navigate([`home-34898212`],{queryParams:{id:this.db.id()}})
+          } else{
             this.errorMessage = 'An error occurred. Please try again later.';
           }
           console.error('Login error:', error);
@@ -56,7 +58,7 @@ export class UserLogin {
 
       modalRef.result.then(
         () => {
-        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/home-34898212'
+        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || `/home-34898212?id=${this.db.id()}`
         this.router.navigateByUrl(returnUrl)
       })       
     }

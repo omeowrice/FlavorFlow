@@ -51,7 +51,7 @@
     <h4 class="modal-title" id="modal-basic-title">Login Success!</h4>
   </div>
   <div class="modal-body">
-    <p>Welcome, {{db.userInfo.role}} {{db.userInfo.fullname}}!</p>
+    <p>Welcome, {{db.role()}} {{db.userInfo().fullname}}!</p>
   </div>
   <div class="modal-footer">
     <button type="button" class="btn btn-success" (click)="modal.close('okay')">Okay</button>
