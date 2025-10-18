@@ -38,131 +38,6 @@ const isChef = async (req, res, next) => {
     next();
 };
 
-//Get Recipe By ID
-router.get("/:id", isChef, async(req,res)=>{
-    let id = req.params.id
-    try{
-        const recipe = await Recipe.findOne({recipeId:id})
-        if (recipe){
-            return res.json({
-                recipe: recipe
-            })
-        }
-    }
-    catch(error){
-        res.status(404).json({
-            error:"Recipe Not Found",
-            message:" Recipe cannot be found within the database."
-        })
-    }
-})
-
-//translate
-router.post("/translate", isChef, async (req,res)=>{
-    try{
-    const { text , targetLanguageCode } = req.body
-    let translated;
-    
-    //validate input
-     if (!text || typeof text !== "string" || !text.trim()) {
-      return res.status(400).json({
-        error: "Validation Error",
-        message: "Text to translate cannot be empty.",
-      });
-    }
-
-    if (!targetLanguageCode || typeof targetLanguageCode !== "string") {
-      return res.status(400).json({
-        error: "Validation Error",
-        message: "Target language code is required.",
-      });
-    }
-
-    // Construct request
-    const request = {
-        parent: `projects/${projectId}/locations/${location}`,
-        contents: [text],
-        mimeType: 'text/plain',
-        sourceLanguageCode: 'en',
-        targetLanguageCode: targetLanguageCode,
-    };
-
-    // Run request
-    const [response] = await translationClient.translateText(request);
-
-    for (const translation of response.translations) {
-        translated = translation.translatedText
-    }
-
-    return res.json(translated)
-    }catch(error){
-        console.error("Translation API Error: ", error)
-        return res.status(500).json({
-            error:"Server Error",
-            message:"An unexpected error occured while translating. Please try again later."
-        })
-    }
-})
-
-router.post("/nutrition-analysis", isChef,  async (req,res)=>{
-    
-    const { 
-        title, 
-        mealType, 
-        ingredients ,
-        instructions 
-    } = req.body;
-    
-    if (!title || !mealType || !ingredients || !instructions) {
-      return res.status(400).json({
-        error: "Validation Error",
-        message:
-          "Title, meal type, ingredients, and instructions are required for analysis.",
-      });
-    }
-    const inputAiquery = `You are a nutrition and health expert. Analyze the overall healthiness of the following recipe and provide constructive improvement suggestions.
-
-    Recipe Details:
-    - Title: ${title}
-    - Meal Type: ${mealType}
-    - Ingredients: ${ingredients}
-    - Instructions: ${instructions}
-    Your response must begin with a bolded health rating line in this exact format:
-    Health Rating Score: X/10
-
-    After that, structure your response clearly into these sections and do not bold the headings, just separate them line by line will do:
-    1. Health Analysis: Describe key health concerns (e.g., sodium, saturated fat, sugar, portion size).
-    2. Nutritional Positives: Mention any beneficial ingredients or aspects.
-    3. Suggestions for Improvement: Offer realistic, healthier substitutions or preparation adjustments.
-    4. Summary: Provide a 1–2 sentence summary on when and for whom this dish might be suitable.
-
-    Keep the tone helpful, factual, and non-judgmental.
-    `
-    
-    try{
-        let response = await ai.models.generateContent({
-        model:"gemini-2.5-flash",
-        contents:inputAiquery
-        })
-        const result = response.text
-        return res.status(200).json(result)
-    }catch(error){
-        console.log("Nutrition Analysis Error: ", error)
-        if(error.name === "FetchError"){
-            return res.status(503).json({
-                error:"Service Unavailable",
-                message:"Unable to reach AI service. Please check your connection."
-            })
-        }
-
-        return res.status(500).json({
-            error:"Server Error",
-            message:"An unexpected error occured while analyzing nutrition information. Please try again"
-        })
-    }
-    
-})
-
 // Get all recipes + filtering
 router.get("/", isChef, async (req,res)=>{
     let search = req.query.search
@@ -229,7 +104,7 @@ router.get("/", isChef, async (req,res)=>{
         }
         
         const recipes = await Recipe.find(query).sort(sortOption)
-        return res.status(201).json(recipes)
+        return res.status(200).json(recipes)
         
     }
     catch(error){
@@ -237,6 +112,131 @@ router.get("/", isChef, async (req,res)=>{
         return res.status(500).json({error:'Server Error',message:'An error occured'})
     }
 
+})
+
+//Get Recipe By ID
+router.get("/:id", isChef, async(req,res)=>{
+    let id = req.params.id
+    try{
+        const recipe = await Recipe.findOne({recipeId:id})
+        if (recipe){
+            return res.status(200).json({
+                recipe: recipe
+            })
+        }
+    }
+    catch(error){
+        res.status(404).json({
+            error:"Recipe Not Found",
+            message:" Recipe cannot be found within the database."
+        })
+    }
+})
+
+//translate
+router.post("/translate", isChef, async (req,res)=>{
+    try{
+    const { text , targetLanguageCode } = req.body
+    let translated;
+    
+    //validate input
+     if (!text || typeof text !== "string" || !text.trim()) {
+      return res.status(400).json({
+        error: "Validation Error",
+        message: "Text to translate cannot be empty.",
+      });
+    }
+
+    if (!targetLanguageCode || typeof targetLanguageCode !== "string") {
+      return res.status(400).json({
+        error: "Validation Error",
+        message: "Target language code is required.",
+      });
+    }
+
+    // Construct request
+    const request = {
+        parent: `projects/${projectId}/locations/${location}`,
+        contents: [text],
+        mimeType: 'text/plain',
+        sourceLanguageCode: 'en',
+        targetLanguageCode: targetLanguageCode,
+    };
+
+    // Run request
+    const [response] = await translationClient.translateText(request);
+
+    for (const translation of response.translations) {
+        translated = translation.translatedText
+    }
+
+    return res.status(200).json(translated)
+    }catch(error){
+        console.error("Translation API Error: ", error)
+        return res.status(500).json({
+            error:"Server Error",
+            message:"An unexpected error occured while translating. Please try again later."
+        })
+    }
+})
+
+router.post("/nutrition-analysis", isChef,  async (req,res)=>{
+    
+    const { 
+        title, 
+        mealType, 
+        ingredients ,
+        instructions 
+    } = req.body;
+    
+    if (!title || !mealType || !ingredients || !instructions) {
+      return res.status(400).json({
+        error: "Validation Error",
+        message:
+          "Title, meal type, ingredients, and instructions are required for analysis.",
+      });
+    }
+    const inputAiquery = `You are a nutrition and health expert. Analyze the overall healthiness of the following recipe and provide constructive improvement suggestions.
+
+    Recipe Details:
+    - Title: ${title}
+    - Meal Type: ${mealType}
+    - Ingredients: ${ingredients}
+    - Instructions: ${instructions}
+    Your response must begin with a bolded health rating line in this exact format:
+    Health Rating Score: X/10
+
+    After that, structure your response clearly into these sections and do not bold the headings, just separate them line by line will do:
+    1. Health Analysis: Describe key health concerns (e.g., sodium, saturated fat, sugar, portion size).
+    2. Nutritional Positives: Mention any beneficial ingredients or aspects.
+    3. Suggestions for Improvement: Offer realistic, healthier substitutions or preparation adjustments.
+    4. Summary: Provide a 1–2 sentence summary on when and for whom this dish might be suitable.
+
+    Keep the tone helpful, factual, and non-judgmental.
+    `
+    
+    try{
+        let response = await ai.models.generateContent({
+        model:"gemini-2.5-flash",
+        contents:inputAiquery
+        })
+        const result = response.text
+        return res.status(200).json(result)
+    }catch(error){
+        console.log("Nutrition Analysis Error: ", error)
+        if(error.name === "FetchError"){
+            return res.status(503).json({
+                error:"Service Unavailable",
+                message:"Unable to reach AI service. Please check your connection."
+            })
+        }
+
+        return res.status(500).json({
+            error:"Server Error",
+            message:"An unexpected error occured while analyzing nutrition information. Please try again"
+        })
+    }
+    
 })
 
 

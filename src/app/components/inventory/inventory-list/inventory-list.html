@@ -19,6 +19,11 @@
         <div class="row">
             <div class="col-md-12 align-items-center justify-content-center">
                 <div class="css-main-container">
+                    <div class="row">
+                        <div class="col-md-12 text-primary p-2">
+                            Total Value : ${{totalValue}}
+                        </div>
+                    </div>
                     <div class="row p-3">
                         <div class="col-md-12">
                                 <input type="text" name="search" id="" placeholder="🔎Search by Item Name, User-Id, Item Id" class="form-control g-3 border-primary"
@@ -28,18 +33,43 @@
                     <div class="row px-3 py-2">
         
                         <div class="col-md-3"> 
+                            <label for="filt_category">Category</label>
                             <select name="filt_category" id="" class="form-select w-30  bg-light" [ngModel]="filters().filt_category" (ngModelChange)="onSearchBarChange('filt_category',$event)">
                                 <option disabled selected value="">☰ Category</option>
                                 <option [value]="category" *ngFor="let category of categoryOptions">{{category}}</option>
                             </select>
                         </div>
-                        <div class="col-md-3">
+                        <div class="col-md-2">
+                            <label for="filt_location"> Location</label>
+
                             <select name="filt_location" id="" class="form-select w-30  bg-light" [ngModel]="filters().filt_location" (ngModelChange)="onSearchBarChange('filt_location',$event)">
                                 <option disabled selected value="">☰ Location</option>
                                 <option [value]="location" *ngFor = "let location of locationOptions">{{location}}</option>
                             </select>
                         </div>
-                        <div class="col-md-5 justify-content-end d-flex">
+                        <div class="col-md-3">
+                            <label for="sorting"><i class="fa-solid fa-arrow-down-a-z"></i> Sort By</label>
+
+                            <select name="sorting" id="" class="form-select bg-light" [(ngModel)]="filters().sorting" (ngModelChange)="onSearchBarChange('sorting',$event)">
+                                <option value="" disabled ><i class="fa-solid fa-arrow-down-a-z"></i>Sort By...</option>
+                                <option value="ingredientName" >Ingredient Name</option>
+                                <option value="purchaseDate" >Purchase Date</option>
+                                <option value="expirationDate" >Expiration Date</option>
+                                <option value="quantity" >Quantity</option>
+                                <option value="category" >Category</option>
+                                <option value="location" >Location</option>
+                                <option value="cost" >Cost</option>
+                                <option value="createdDate" >Created Date</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="sorting">Sorting Direction</label>
+                            <select name="direction" id="" class="form-select bg-light" [(ngModel)]="filters().direction" (ngModelChange)="onSearchBarChange('direction',$event)" [disabled]="enableDirection">
+                                <option value=1 >Ascending</option>
+                                <option value=-1 >Descending</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2 justify-content-end d-flex">
                             <a routerLink="/inventory-34898212"><button type="button" class="btn btn-primary m-2" (click)="clearFilter()">Clear Filter</button></a>
                         </div>
                     </div>
@@ -68,7 +98,17 @@
                                 <td class="text-danger font-monospace">{{ item.inventoryId }}</td>
                                 <td>{{ item.userId }}</td>
                                 <td class="text-emphasis fw-bold">{{ item.ingredientName }}</td>
-                                <td>{{ item.quantity }}</td>
+                                @if(item.quantity | lowStock:"trueFalse"){
+                                    <td class="bg-warning bg-opacity-50">
+                                        {{item.quantity}} 
+                                        <span class="badge bg-warning p-2">
+                                        {{item.quantity | lowStock:"string"}}
+                                        </span>
+                                    </td>
+                                } @else {
+                                    <td>{{item.quantity}}</td>
+                                }
+                                
                                 <td><span class="badge bg-info bg-opacity-25 text-info-emphasis w-100">{{ item.unit }}</span></td>
                                 <td><span class="badge bg-primary bg-opacity-25 text-primary w-100">{{ item.category}}</span></td>
                                 <td>{{ item.purchaseDate | date:"mediumDate" }}</td>

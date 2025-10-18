@@ -18,6 +18,7 @@ export const routes: Routes = [
 { path:"register-34898212", component:UserRegister},
 { path:"login-34898212",component:UserLogin}, 
 { path:"access-denied-34898212", component:AccessDenied},
+{ path: "", redirectTo:'/login-34898212', pathMatch:'full'},
 { path: '',
         canActivateChild: [allPagesGuard],
         children:[
@@ -35,11 +36,10 @@ export const routes: Routes = [
                     { path: "recipes/edit-34898212/:id", component: RecipeEdit},
                 ]
             },
-            { path : "", redirectTo:'/home-34898212', pathMatch:'full' }
         ]
     
     },
-    { path: "", redirectTo:'/home-34898212', pathMatch:'full'},
+    { path: "", redirectTo:'/login-34898212', pathMatch:'full'},
     { path:"**", component:NotFound}
 
     

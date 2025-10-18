@@ -84,7 +84,7 @@ const inventorySchema = mongoose.Schema({
             {
                 validator: function(value){
                     if (!this.purchaseDate) return true; 
-                    return value >= this.purchaseDate
+                    return value > this.purchaseDate
                 },
                 message: "Expiration date must be after purchase date"
         

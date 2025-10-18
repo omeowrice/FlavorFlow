@@ -41,6 +41,8 @@ router.get("/",isLoggedIn,async (req,res)=>{
     let query = req.query.search
     let filt_location = req.query.filt_location
     let filt_category = req.query.filt_category
+    let sorting = req.query.sorting
+    let direction = req.query.direction
 
     try{
         let pipeline =  {}
@@ -60,10 +62,32 @@ router.get("/",isLoggedIn,async (req,res)=>{
             pipeline.category = {$regex:filt_category,$options:"i"}
         }
 
-        const inventory = await UserInventory.find(pipeline)
+        direction = parseInt(direction) === -1? -1 : 1
+
+        sortingFields = [
+            "ingredientName",
+            "purchaseDate",
+            "expirationDate",
+            "location",
+            "quantity",
+            "category",
+            "cost",
+            "createdDate"
+        ]
+
+        const sortOption = sortingFields.includes(sorting) ? { [sorting]: direction } : {}
+
+        const inventory = await UserInventory.find(pipeline).collation({locale: "en", strength: 2 }).sort(sortOption)
         
-        return res.status(201).json({
-            allitems: inventory
+        //get total inventory Value
+        const fullinventory = await UserInventory.find({})
+        let totalValue = 0
+        fullinventory.forEach((s)=>{totalValue = totalValue + s.cost})
+        totalValue = totalValue.toFixed(2)
+        
+        return res.status(200).json({
+            allitems: inventory,
+            totalValue
         })
             
     }
@@ -111,7 +135,7 @@ router.post("/new", isLoggedIn, validateInventoryItem, async (req,res)=>{
             { new :true, upsert: true}
         )
         console.log("New Inventory Added")
-        return res.status(200).json({
+        return res.status(201).json({
             message: `${ingredientName} addedd successfully!`
         })
     }

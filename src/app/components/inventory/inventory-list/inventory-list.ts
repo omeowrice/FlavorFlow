@@ -5,10 +5,11 @@ import { Router, RouterLink } from '@angular/router';
 import { InventoryDb } from '../../../services/inventory-db';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap'
 import { ExpiryDaysPipe } from '../../../pipes/expiry-days-pipe';
+import { LowStockPipe } from '../../../pipes/low-stock-pipe';
 
 @Component({
   selector: 'app-inventory-list',
-  imports: [RouterLink, FormsModule, CommonModule, DatePipe, ExpiryDaysPipe],
+  imports: [RouterLink, FormsModule, CommonModule, DatePipe, ExpiryDaysPipe,LowStockPipe],
   templateUrl: './inventory-list.html',
   styleUrl: './inventory-list.css'
 })
@@ -18,10 +19,15 @@ export class InventoryList {
     public filters = signal({
       search:'',
       filt_category: '',
-      filt_location:''
+      filt_location:'',
+      sorting: 'createdDate',
+      direction: 1
     })
 
+    public enableDirection:boolean = false
+
     public allitems = signal<any[]>([])
+    public totalValue = ''
 
     private service = inject(InventoryDb)
     private router = inject(Router)
@@ -36,6 +42,7 @@ export class InventoryList {
       .subscribe({
         next: (response:any) => {
           this.allitems.set(response.allitems)
+          this.totalValue = response.totalValue
         },
         error: (error) => {
           console.log(error)
@@ -63,7 +70,9 @@ export class InventoryList {
       const nofilter = {
       search:'',
       filt_category: '',
-      filt_location:''
+      filt_location:'',
+      sorting:'createdDate',
+      direction:1
     }
       this.filters.set(nofilter)
       this.loadInventory()

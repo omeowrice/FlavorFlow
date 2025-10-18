@@ -37,7 +37,7 @@ export class UserLogin {
         error:(error)=>{
           if (error.status === 400) {
             this.errorMessage = error.error.message ;
-          } else if (error.status === 401) {
+          } else if (error.status === 404) {
             this.errorMessage = error.error.message;
           } else {
             this.errorMessage = 'An error occurred. Please try again later.';

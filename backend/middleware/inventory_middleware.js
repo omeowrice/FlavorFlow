@@ -46,7 +46,7 @@ const validateInventoryItem = (req,res,next)=>{
     if(purchaseDate && expirationDate && date_format.test(purchaseDate.trim()) && date_format.test(expirationDate.trim())){
         const purchase = new Date(purchaseDate);
         const expiration = new Date(expirationDate);
-        if(expiration < purchase){
+        if(expiration <= purchase){
             errors.push("Expiration Date must be after Purchase Date");
         }
     }

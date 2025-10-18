@@ -1,5 +1,5 @@
 const mongoose = require('mongoose')
-const url = "mongodb://localhost:27017/fit2095-assg2-34898212"
+const url = "mongodb://localhost:27017/fit2095-assg3-34898212"
 
 async function connect(){
     try{

@@ -84,21 +84,27 @@ io.on("connection", socket => {
 
 //get currently logged in user
 app.get('/api/user-34898212', async (req, res) => {
-    const user = await User.findOne({isLoggedIn:true})
-    if (!user) {
-        return res.status(401).json({
-            error: 'Unauthorized Error',
-            message: 'Please Login First'
-        });
-    }
+    try{
+        const user = await User.findOne({isLoggedIn:true})
+        if (!user) {
+            return res.status(401).json({
+                error: 'Unauthorized Error',
+                message: 'Please Login First'
+            });
+        }
 
-    return res.status(200).json({
-        userId: user.userId,
-        fullname: user.fullname,
-        email: user.email,
-        role: user.role,
-        phone: user.phone
-    });
+        return res.status(200).json({
+            userId: user.userId,
+            fullname: user.fullname,
+            email: user.email,
+            role: user.role,
+            phone: user.phone
+        });
+    }catch(error){
+        console.error("Server Error:", error)
+        return res.status(500).json({error:'Server Error',message:'An error occured'})
+    }
+    
 });
 
 //logged in homepage stats
@@ -118,7 +124,7 @@ app.get('/api/home-34898212', async(req, res) => {
         const allusers = await User.countDocuments()
 
         if (role === "chef" || role === "admin" || role === "manager"){ 
-            return res.json({
+            return res.status(200).json({
                 r_total: allrecipes,
                 i_total: allitems,
                 u_total: allusers,
@@ -150,7 +156,7 @@ app.post("/api/login-34898212",async (req,res)=>{
         const user = await User.findOne({email:email})
         if(!user){
             //if email is invalid
-            return res.status(400).json({ 
+            return res.status(404).json({ 
                 error: 'Account Not Found',
                 message: 'Account not found' 
             });
@@ -172,14 +178,14 @@ app.post("/api/login-34898212",async (req,res)=>{
 
             console.log('User logged in:', loggedInuser.email);
 
-            return res.json({
+            return res.status(200).json({
                 message: 'Login successful',
                 user: user
             });
         } else {
             console.log("Error:Invalid Credentials")
 
-            return res.status(401).json({ 
+            return res.status(400).json({ 
                 error: 'Invalid Credentials',
                 message: 'Email or password is incorrect' 
             });
@@ -187,7 +193,7 @@ app.post("/api/login-34898212",async (req,res)=>{
     }
 } catch(error){
         console.error(error)
-         return res.status(500).json({error:'Server Error',message:'An error occured'})
+        return res.status(500).json({error:'Server Error',message:'An error occured'})
     }
 })
 
