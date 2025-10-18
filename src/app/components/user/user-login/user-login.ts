@@ -44,7 +44,7 @@ export class UserLogin {
           } else{
             this.errorMessage = 'An error occurred. Please try again later.';
           }
-          console.error('Login error:', error);
+          console.error('Login error:', error.error.message);
         }
       })
     }

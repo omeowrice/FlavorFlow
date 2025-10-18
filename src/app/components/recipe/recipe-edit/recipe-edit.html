@@ -112,7 +112,7 @@
                 <textarea name="instructions" rows="5" cols="4" class="form-control" [(ngModel)]="editing.instructions" required ></textarea>
 
                 <div id="btns container" class="align-items-end text-end p-3">
-                    <a routerLink="/recipes-34898212"><button class="btn btn-secondary" type="button">Back</button></a>
+                    <a  [routerLink]="[`/recipes-34898212`]" [queryParams]="{id: auth.id()}"><button class="btn btn-secondary" type="button">Back</button></a>
                     <button type="submit" class="btn-primary btn" (click)="updateRecipe(notificationModal)">Save</button>
                 </div>
         </div>

@@ -20,7 +20,7 @@ export class Homepage {
 
     ngOnInit(){
       this.loadStatistics()
-      this.refresh = interval(30000).subscribe(()=>{
+      this.refresh = interval(10000).subscribe(()=>{
         this.loadStatistics()
       })
     }

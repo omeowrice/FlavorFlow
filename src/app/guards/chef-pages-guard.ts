@@ -9,14 +9,15 @@ export const chefPagesGuard: CanActivateFn = async (route, state) => {
 
   const requiredRole:string[] = ["chef"]
 
-  if(!auth.isLoggedIn){
-      try{
-        const user = await firstValueFrom(auth.getCurrentUser())
-        auth.loginAs(user)
-      }catch(error){
-        return router.createUrlTree(['/access-denied-34898212'])
-      }
-    }
+ 
+  try{
+    const user = await firstValueFrom(auth.getCurrentUser())
+    auth.loginAs(user)
+  }catch(error){
+    auth.nglogout()
+    return router.createUrlTree(['/access-denied-34898212'])
+  }
+    
   if(!auth.hasAnyRole(requiredRole)){
         return router.createUrlTree(['/access-denied-34898212']);
   }

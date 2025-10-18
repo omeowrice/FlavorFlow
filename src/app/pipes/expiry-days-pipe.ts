@@ -22,7 +22,7 @@ export class ExpiryDaysPipe implements PipeTransform {
     let warningColor = ''
 
     const timediff = expiryDate - now
-    const daysDiff = Math.ceil(timediff/(1000*60*60*24));
+    const daysDiff = Math.floor(timediff/(1000*60*60*24));
 
     if(daysDiff < 0){
       returnString = `EXPIRED ${daysDiff * -1} DAYS AGO`
