@@ -5,6 +5,7 @@ import { RecipeDb } from '../../../services/recipe-db';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { UserDb } from '../../../services/user-db';
 
 @Component({
   selector: 'app-recipe-new',
@@ -38,6 +39,7 @@ export class RecipeNew {
       { quantity:0, unit:'', ingredientName:''}
     ]
 
+    public auth = inject(UserDb)
     private service = inject(RecipeDb)
     private router = inject(Router)
       private modalService = inject(NgbModal)
@@ -81,7 +83,7 @@ export class RecipeNew {
 
       modalRef.result.then(
         () => {
-        this.router.navigate(['recipes-34898212'])
+        this.router.navigate(['recipes-34898212'], {queryParams:{id:this.auth.id()}})
       })       
     }
 

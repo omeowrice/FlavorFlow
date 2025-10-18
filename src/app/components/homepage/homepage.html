@@ -46,10 +46,10 @@
                                 <div class="fw-bold p-2">Inventory Actions</div>
                                 
                                 <div class="p-3">
-                                    <button class="btn btn-success w-100" routerLink='/inventory-34898212'>🍱 View All Inventory</button>
+                                    <button class="btn btn-success w-100" [routerLink]="[`/inventory-34898212`]" [queryParams]="{id: auth.id()}">🍱 View All Inventory</button>
                                 </div>
                                 <div class="p-3">
-                                    <button class="btn btn-success w-100" routerLink='/inventory/new-34898212'>➕ Add New Item</button>
+                                    <button class="btn btn-success w-100" [routerLink]="[`/inventory/new-34898212`]" [queryParams]="{id: auth.id()}">➕ Add New Item</button>
                                 </div>
                                 
                             </div>
@@ -59,10 +59,10 @@
                             <div class="border border-primary rounded-4 p-3">
                                 <div class="fw-bold p-2">Recipe Actions</div>
                                 <div class="p-3">
-                                    <button class="btn btn-primary w-100" routerLink="/recipes-34898212">📖 View All Recipes</button>
+                                    <button class="btn btn-primary w-100" [routerLink]="[`/recipes-34898212`]" [queryParams]="{id: auth.id()}">📖 View All Recipes</button>
                                 </div>
                                 <div class="p-3">
-                                    <button class="btn btn-primary w-100" routerLink='/recipes/new-34898212'>➕ Add New Recipe</button>
+                                    <button class="btn btn-primary w-100" [routerLink]="[`/recipes/new-34898212`]" [queryParams]="{id: auth.id()}">➕ Add New Recipe</button>
                                 </div>
                                 
                             </div>

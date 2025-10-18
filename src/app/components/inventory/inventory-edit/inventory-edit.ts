@@ -4,6 +4,7 @@ import { Inventory } from '../../../models/inventory';
 import { InventoryDb } from '../../../services/inventory-db';
 import { FormsModule } from '@angular/forms';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { UserDb } from '../../../services/user-db';
 
 @Component({
   selector: 'app-inventory-edit',
@@ -29,6 +30,7 @@ export class InventoryEdit {
     cost:0
   }
 
+  public auth = inject(UserDb)
   private service = inject(InventoryDb)
   private router = inject(Router)
   private currentRoute = inject(ActivatedRoute)
@@ -92,7 +94,7 @@ export class InventoryEdit {
 
       modalRef.result.then(
         () => {
-        this.router.navigate(['inventory-34898212'])
+        this.router.navigate(['inventory-34898212'], {queryParams:{id:this.auth.id()}})
       })       
     }
 }

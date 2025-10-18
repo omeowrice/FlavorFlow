@@ -7,15 +7,12 @@ export const loginPageGuard: CanActivateFn = async (route, state) => {
   const auth = inject(UserDb)
   const router = inject(Router)
 
-  try{ 
-    if(auth.isLoggedIn()){
-      return router.createUrlTree(['/home-34898212'])
-    }
-    
+  try{    
     const user = await firstValueFrom(auth.getCurrentUser());
     if (user) {
+      console.log("iser found in guard")
       auth.loginAs(user);
-      return router.createUrlTree(['/home-34898212']);  // redirect if still logged in
+      return router.createUrlTree(['/home-34898212'], { queryParams: { id:auth.id()}});  // redirect if still logged in
     }
   }catch(error){
     return true

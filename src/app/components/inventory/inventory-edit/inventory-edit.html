@@ -146,7 +146,7 @@
 
                 <div class="row">
                     <div class="col-md-12 align-items-end text-end p-3">
-                        <a routerLink="/inventory-34898212"><button class="btn btn-secondary" type="button">Back</button></a>
+                        <a [routerLink]="[`inventory-34898212`]" [queryParams]="{id: auth.id()}"><button class="btn btn-secondary" type="button">Back</button></a>
                         <button type="submit" class="btn btn-primary" (click)="updateItem(notificationModal)">Save Item</button>
                     </div>
                 </div>

@@ -13,12 +13,13 @@ import { InventoryNew } from './components/inventory/inventory-new/inventory-new
 import { Homepage } from './components/homepage/homepage';
 import { allPagesGuard } from './guards/all-pages-guard';
 import { chefPagesGuard } from './guards/chef-pages-guard';
+import { loginPageGuard } from './guards/login-page-guard';
 
 export const routes: Routes = [
 { path:"register-34898212", component:UserRegister},
-{ path:"login-34898212",component:UserLogin}, 
+{ path:"login-34898212",component:UserLogin,canActivate:[loginPageGuard]}, 
 { path:"access-denied-34898212", component:AccessDenied},
-{ path: "", redirectTo:'/login-34898212', pathMatch:'full'},
+{ path: "", redirectTo:'login-34898212', pathMatch:'full'},
 { path: '',
         canActivateChild: [allPagesGuard],
         children:[
@@ -39,7 +40,6 @@ export const routes: Routes = [
         ]
     
     },
-    { path: "", redirectTo:'/login-34898212', pathMatch:'full'},
     { path:"**", component:NotFound}
 
     

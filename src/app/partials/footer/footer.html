@@ -13,12 +13,12 @@
         </p>
       </div>
       
-      @if(auth.isLoggedIn()){
+      @if(auth.isLoggedIn){
       <div class="col-md-3 mb-3">
         <h6 class="border-bottom border-secondary pb-1">Quick Links</h6>
         <ul class="list-unstyled mb-0 small">
           <li><a routerLink="/home-34898212" class="text-light text-decoration-none">Home</a></li>
-          @if(auth.role === "chef"){
+          @if(auth.role() === "chef"){
           <li><a routerLink="/recipes-34898212" class="text-light text-decoration-none">Recipes</a></li>
           }
           <li><a routerLink="/inventory-34898212" class="text-light text-decoration-none">Inventory</a></li>

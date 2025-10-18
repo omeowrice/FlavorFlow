@@ -1,5 +1,5 @@
 <nav class="navbar navbar-dark bg-dark p-3 d-flex nav-header" >
-        @if(service.isLoggedIn()){
+        @if(service.isLoggedIn){
             <a class="navbar-brand" [routerLink]="[`/home-34898212`]" [queryParams]="{id: service.id()}">
                 <img src="logo.png" width="60" height="60" alt="logo">
             </a>
@@ -9,7 +9,7 @@
         </a>
         }
         <ul class="navbar-nav me-auto d-flex flex-row mr-auto">
-        @if (service.isLoggedIn()){
+        @if (service.isLoggedIn){
             <li class="nav-item px-2">
                 <a class="nav-link" [routerLink]="[`/inventory-34898212`]" [queryParams]="{id: service.id()}">Inventory</a>
             </li>
@@ -24,7 +24,7 @@
         </ul>
         
         <div class="d-flex align-items-center px-2">
-            @if (service.isLoggedIn()){
+            @if (service.isLoggedIn){
                 <span class="me-2 fw-bold text-light">
                     {{service.userInfo().fullname}}
                 </span>

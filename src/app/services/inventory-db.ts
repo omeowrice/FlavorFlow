@@ -1,5 +1,6 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
+import { UserDb } from './user-db';
 
 const url = "/api/inventory/34898212"
 
@@ -13,25 +14,27 @@ const httpOptions = {
 export class InventoryDb {
   constructor(private http: HttpClient) { }
 
+  public auth = inject(UserDb)
+
     getInventory() {
-        return this.http.get(url);
+        return this.http.get(url + `?id=${this.auth.id()}` );
     }
 
     getInventoryById(id:string){
-      return this.http.get(url + `/${id}`)
+      return this.http.get(url + `/${id}?id=${this.auth.id()}`)
   
     }
 
     createInventory(item: any) {
-        return this.http.post(url + "/new", item, httpOptions);
+        return this.http.post(url + `/new?id=${this.auth.id()}`, item, httpOptions);
     }
 
     editInventory(id:string,item:any){
-      return this.http.put(url + "/edit/" + id, item, httpOptions)
+      return this.http.put(url + "/edit/" + id + `?id=${this.auth.id()}`, item, httpOptions)
     }
 
     deleteInventory(id:string){
-      return this.http.delete(url + "/delete/" + id)
+      return this.http.delete(url + "/delete/" + id + `?id=${this.auth.id()}`)
     }
 
     getFilteredInventory(filters:any){
@@ -42,6 +45,7 @@ export class InventoryDb {
         params = params.set(key,value.toString())
       }
       })
+      params = params.set('id',this.auth.id())
 
       return this.http.get(url, {params})
     }

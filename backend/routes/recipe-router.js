@@ -20,7 +20,8 @@ const location = 'global';
 //Middleware validation
 //ensure that only users with role "chef" can access the pages here
 const isChef = async (req, res, next) => {
-    const user = await User.findOne({isLoggedIn:true})
+    const queryId = req.query.id
+    const user = await User.findOne({isLoggedIn:true,userId:queryId})
     if (!user) {
         return res.status(401).json({
             error: "Unauthorized Error",

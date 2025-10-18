@@ -35,7 +35,7 @@ export class UserDb {
 
     //GETTERS
     get isLoggedIn(){
-      return this._isLoggedin
+      return this._isLoggedin()
     }
 
     get role(){

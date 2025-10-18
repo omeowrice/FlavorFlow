@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+ import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { RecipeDb } from '../../../services/recipe-db';
 import { UserDb } from '../../../services/user-db';
@@ -27,12 +27,12 @@ export class RecipeList {
       sorting:''
     })
 
-    private user_service = inject(UserDb)
+    public auth = inject(UserDb)
     private recipe_service = inject(RecipeDb)
     private router = inject(Router)
     private modalService = inject(NgbModal)
 
-    currentUser = this.user_service.userInfo
+    currentUser = this.auth.userInfo()
     
     ngOnInit(){
       this.loadRecipes()
@@ -94,11 +94,11 @@ export class RecipeList {
     }
 
     editRecipe(recipeId:string){
-      this.router.navigate(['recipes/edit-34898212',recipeId])
+      this.router.navigate(['recipes/edit-34898212',recipeId], {queryParams:{id:this.auth.id()}})
     }
 
     viewRecipe(recipeId:string){
-      this.router.navigate(['recipes/view-34898212', recipeId])
+      this.router.navigate(['recipes/view-34898212', recipeId] , {queryParams:{id:this.auth.id()}})
     }
 
     openConfirmationDialog(content: any, recipeId:string, notifModal:any) {

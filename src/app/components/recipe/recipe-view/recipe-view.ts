@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { RecipeDb } from '../../../services/recipe-db';
 import { CommonModule } from '@angular/common';
 import { io , Socket } from 'socket.io-client'
+import { UserDb } from '../../../services/user-db';
 
 @Component({
   selector: 'app-recipe-view',
@@ -26,6 +27,7 @@ export class RecipeView {
      public volume = 1;
      audioPlaying = false
 
+    public auth = inject(UserDb)
     private socket:Socket;
     private service = inject(RecipeDb)
     private currentRoute = inject(ActivatedRoute)

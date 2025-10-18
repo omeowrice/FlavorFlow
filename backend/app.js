@@ -79,9 +79,7 @@ io.on("connection", socket => {
 
 //get currently logged in user
 app.get('/api/user-34898212', async (req, res) => {
-    console.log("/api/user")
     try{
-        //query param present, but is not logged in
         const user = await User.findOne({isLoggedIn:true})
         if (!user) {
             return res.status(404).json({
@@ -90,7 +88,6 @@ app.get('/api/user-34898212', async (req, res) => {
             });
         }
 
-        console.log("found user", user)
         return res.status(200).json({
             userId: user.userId,
             fullname: user.fullname,
@@ -158,6 +155,14 @@ app.post("/api/login-34898212",async (req,res)=>{
     const queryId = req.query.id
 
     try{
+        //get currently logged in
+        const current = await User.findOne({isLoggedIn:true})
+        if(current){
+            return res.status(409).json({
+                error:"Conflict Error",
+                message:"There is a user logged in already"
+            })
+        }
         if(queryId){
             //query param present, and is logged in
             const user = await User.findOne({isLoggedIn:true, userId : queryId})

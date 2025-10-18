@@ -1,7 +1,7 @@
 
     <div class="container-fluid">
         <div class="row">
-            <a routerLink="/recipes-34898212"><button type="button" class="btn btn-primary">Back</button></a>
+            <a [routerLink]="[`/recipes-34898212`]" [queryParams]="{id: auth.id()}"><button type="button" class="btn btn-primary">Back</button></a>
         </div>
         <div class="row justify-content-center">
             <div class="col-md-12">
@@ -161,14 +161,12 @@
                     <button
                     class="btn btn-outline-info btn-sm"
                     (click)="playAudio()"
-                    [disabled]="audioPlaying"
                     >
                     <i class="fa-solid fa-play"></i></button>
 
                     <button
                     class="btn btn-outline-info btn-sm"
                     (click)="pauseAudio()"
-                    [disabled]="!audioPlaying"
                     >
                     <i class="fa-solid fa-pause"></i>
                     </button>

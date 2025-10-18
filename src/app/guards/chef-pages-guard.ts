@@ -1,27 +1,37 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { firstValueFrom } from 'rxjs';
 import { UserDb } from '../services/user-db';
+import { firstValueFrom } from 'rxjs';
 
 export const chefPagesGuard: CanActivateFn = async (route, state) => {
   const auth = inject(UserDb)
   const router = inject(Router)
 
   const requiredRole:string[] = ["chef"]
-  try {
-      if (!auth.isLoggedIn()) {
-        const user = await firstValueFrom(auth.getCurrentUser());
-        auth.loginAs(user);
+
+  if(!auth.isLoggedIn){
+      try{
+        const user = await firstValueFrom(auth.getCurrentUser())
+        auth.loginAs(user)
+      }catch(error){
+        return router.createUrlTree(['/access-denied-34898212'])
       }
-    } catch {
-      // session doesn't exist on backend
-      return router.createUrlTree(['/access-denied-34898212'])
     }
+  if(!auth.hasAnyRole(requiredRole)){
+        return router.createUrlTree(['/access-denied-34898212']);
+  }
+
+  if(state.root.queryParams['id'] === auth.id()){
+    return true
+  } else if (state.root.queryParams['id'] !== auth.id()){
+    return router.createUrlTree(['/access-denied-34898212']);
+  } else {
+    return router.createUrlTree([state.url.split('?')[0]], {
+      queryParams: { ...state.root.queryParams, id: auth.id() }
+    });
+  }
   
-    // user now restored or was already logged in
-    if (!auth.hasAnyRole(requiredRole)) {
-      return router.createUrlTree(['/access-denied-34898212'],{queryParams:{ returnUrl: state.url}});
-    }
+  
   
     return true;
 };

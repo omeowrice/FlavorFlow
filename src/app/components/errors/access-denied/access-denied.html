@@ -6,7 +6,7 @@
                 You dont have permission to view this page. 
             </div>
         </div>
-        @if(auth.isLoggedIn()){
+        @if(auth.isLoggedIn){
             <div class="row">
                 <div class="col-md-12 text-center align-contents-centre">
                     <button [routerLink]="[`/home-34898212`]" [queryParams]="{id: auth.id()}"class="btn btn-primary">Back to Home</button>

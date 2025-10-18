@@ -11,7 +11,7 @@
 
         <div class="row">
             <div class="col-md-12">
-                <a routerLink="/recipes/new-34898212"><button class="btn-primary btn">Add Recipe</button></a>
+                <a [routerLink]="[`/recipes/new-34898212`]" [queryParams]="{id: auth.id()}"><button class="btn-primary btn">Add Recipe</button></a>
             </div>
         </div>
         <br>
