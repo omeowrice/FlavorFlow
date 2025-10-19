@@ -31,7 +31,6 @@ export class UserRegister {
         this.db.register(this.newUser)
         .subscribe({
           next: (response) => {
-            console.log(response)
             this.openNotificationDialog(Modal)
           },
           error: (error)=>{

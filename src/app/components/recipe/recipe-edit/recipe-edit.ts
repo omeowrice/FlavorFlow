@@ -97,7 +97,6 @@ loadRecipe(recipeId:string){
 
 updateRecipe(Modal:any):void {
   this.formatIngredients()
-  console.log(this.editing)
   this.service.editRecipe(this.originalRecipe.recipeId,this.editing)
   .subscribe({
     next:(response)=>{

@@ -61,7 +61,6 @@ const validateInventoryItem = (req,res,next)=>{
 
 
     if (errors.length > 0){
-        console.log("middleware")
         return res.status(400).json({
             error:"Validation Error",
             message:errors.join('\n')

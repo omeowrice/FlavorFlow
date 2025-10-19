@@ -205,8 +205,6 @@ app.post("/api/login-34898212",async (req,res)=>{
                 {$set : {isLoggedIn:true}}
             )
 
-            console.log('User logged in:', loggedInuser.email);
-
             return res.status(200).json({
                 message: 'Login successful',
                 user: user
@@ -229,7 +227,6 @@ app.post("/api/login-34898212",async (req,res)=>{
 //logout
 app.post("/api/logout-34898212",async (req,res)=>{
     const queryId = req.query.id
-    console.log("queryId passed into api.logout",queryId)
 
     //there is no user logged in
     if(!queryId){

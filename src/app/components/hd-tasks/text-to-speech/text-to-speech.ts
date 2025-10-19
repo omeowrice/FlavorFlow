@@ -90,6 +90,9 @@ export class TextToSpeech {
     }
 
     playAudio(){
+      if(!this.isConnected){
+        this.audioErrorMessage = "Failed to connect to the server"
+      }
       if(!this.audio){
         this.audioLoading.set(true)
         this.audioPlaying = true
@@ -109,7 +112,6 @@ export class TextToSpeech {
     }
 
     pauseAudio(){
-      console.log("audio paused")
       if(!this.audio) return
       if(this.audioPlaying){
         this.audioPlaying = false

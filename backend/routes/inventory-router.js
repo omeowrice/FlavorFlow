@@ -22,7 +22,7 @@ router.get("/:id", isLoggedIn, async(req,res)=>{
     try{
         const getItem = await UserInventory.findOne({inventoryId:id})
         if (getItem){
-            return res.json({
+            return res.status(200).json({
                 item:getItem
             })
         }
@@ -148,16 +148,6 @@ router.post("/new", isLoggedIn, validateInventoryItem, async (req,res)=>{
             })
         }
 
-        if (error.code === 11000) {
-            const field = Object.keys(error.keyPattern)[0] 
-            const value = error.keyValue[field];
-            const errors = `${field.charAt(0).toUpperCase() + field.slice(1)} already exists`
-            return res.status(409).json({
-                error:"Duplicate Error",
-                message: errors
-            })
-        }
-
         console.log(error)
         return res.status(500).json({error:'Server Error',message:'An error occured'})
         
@@ -213,22 +203,13 @@ router.put("/edit/:id", isLoggedIn, validateInventoryItem, async (req,res)=>{
 
         if (error.name === 'ValidationError') {
             const errors = Object.values(error.errors).map(err => err.message);
-            console.log(errors)
             return res.status(400).json({
                 error:"Validation Error",
                 message: errors.join('\n')
             })
         }
 
-        if (error.code === 11000) {
-            const field = Object.keys(error.keyPattern)[0] 
-            const errors = `${field.charAt(0).toUpperCase() + field.slice(1)} already exists`
-            return res.status(409).json({
-                error:"Duplicate Eror",
-                message: errors
-            })
-        } 
-        
+       
        return res.status(500).json({error:'Server Error',message:'An error occured'})
     }
 })
@@ -252,6 +233,7 @@ router.delete("/delete/:id", isLoggedIn,  async (req,res)=>{
     }
     catch(error){
         console.error(error)
+        return res.status(500).json({error:"server Error", message:"An error occured"})
     }
 
 })

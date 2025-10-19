@@ -65,7 +65,6 @@ export class RecipeView {
       this.new_serving.set(new_serving)
       if(new_serving && new_serving > 0){
         const new_ingredients:string[] = this.ingredientMultiplier(this.recipeToView.servings,new_serving,this.recipeToView.ingredients)
-        console.log(new_ingredients)
         this.new_ingredients.set(new_ingredients)
         return
       } else {
