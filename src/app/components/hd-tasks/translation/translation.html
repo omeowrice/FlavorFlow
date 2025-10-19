@@ -1,0 +1,33 @@
+<section class="feature-card p-4 my-4 text-center bg-light shadow rounded-4">
+                    <h3 class="fw-bold text-info mb-3">Translation</h3>
+                    <p class="text-secondary">
+                    Translate your recipes instantly into multiple languages.
+                    </p>
+                    <select name="languages" id="" class="form-select" [(ngModel)]="language"> 
+                        <option value="" selected disabled>Select Language</option>
+                        <option value="fr">French</option>
+                        <option value="ko">Korean</option>
+                        <option value="zh-CN">Chinese (Simplified)</option>
+                    </select>
+                    <button class="btn btn-outline-info btn-sm mt-2" (click)="translate()">Translate</button>
+                    <div class="my-3">
+                    @if (translationLoading) {
+                        <div class="spinner-wrapper">
+                        <div class="loader"></div>
+                        <p class="text-secondary mt-2">Translating...</p>
+                        </div>
+                    } 
+
+                    @if(translationErrorMessage !== ""){
+                    <div class="row rounded my-2 p-3 bg-danger bg-opacity-25 text-danger " style="white-space: pre-line;">
+                        <div class="col-md-12">
+                            {{translationErrorMessage}}
+                        </div>
+                    </div>
+                    }
+                        <div class = " rounded p-3 text-start">
+                            <pre><p class="white-space:pre-wrap">{{translated}}</p></pre>
+                        </div>
+                    
+                    </div>
+                </section>

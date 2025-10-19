@@ -1,0 +1,25 @@
+<section class="feature-card p-4 my-4 text-center bg-light shadow rounded-4">
+    <h3 class="fw-bold text-info mb-3">Nutritional Analysis Tracking</h3>
+
+    <div class="my-3">
+    @if (isLoading) {
+        <div class="spinner-wrapper">
+        <div class="loader"></div>
+        <p class="text-secondary mt-2">Loading...</p>
+        <p class="text-secondary mt-2" small>This may take up to 10-15 seconds</p>
+        <p></p>
+        </div>
+    } 
+    @if(nutritionErrorMessage !== ""){
+    <div class="row rounded my-2 p-3 bg-danger bg-opacity-25 text-danger " style="white-space: pre-line;">
+        <div class="col-md-12">
+            {{nutritionErrorMessage}}
+        </div>
+    </div>
+    }
+        <div class = " rounded small p-3 text-start">
+            <pre><p class="white-space:pre-wrap">{{nutritionalInfo}}</p></pre>
+        </div>
+    
+    </div>
+</section>

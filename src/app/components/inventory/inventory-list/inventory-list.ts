@@ -24,8 +24,6 @@ export class InventoryList {
       direction: 1
     })
 
-    public enableDirection:boolean = false
-
     public allitems = signal<any[]>([])
     public totalValue = ''
 

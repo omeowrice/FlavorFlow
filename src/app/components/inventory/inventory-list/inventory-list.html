@@ -64,7 +64,7 @@
                         </div>
                         <div class="col-md-3">
                             <label for="sorting">Sorting Direction</label>
-                            <select name="direction" id="" class="form-select bg-light" [(ngModel)]="filters().direction" (ngModelChange)="onSearchBarChange('direction',$event)" [disabled]="enableDirection">
+                            <select name="direction" id="" class="form-select bg-light" [(ngModel)]="filters().direction" (ngModelChange)="onSearchBarChange('direction',$event)" >
                                 <option value=1 >Ascending</option>
                                 <option value=-1 >Descending</option>
                             </select>
